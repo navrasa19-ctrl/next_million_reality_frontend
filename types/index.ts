@@ -71,6 +71,7 @@ export interface Project {
   };
   assumptions: string;
   summary: string;
+  risk?: string;
   layerScores: LayerScores;
   riskFlags: string[];
   evidenceChecklist: string[];

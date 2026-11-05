@@ -159,6 +159,8 @@ textarea {
   justify-content: center;
   cursor: pointer;
   transition: all .2s ease;
+  font-size: 18px;
+  line-height: 1;
 }
 
 .iconbtn:hover {
@@ -798,10 +800,10 @@ textarea {
 }
 
 .result strong {
-  font: 600 18px var(--font-fraunces);
+  font: 600 18px var(--font-fraunces), Fraunces, serif;
   display: block;
   margin: 4px 0;
-  color: var(--bright);
+  color: var(--ink);
 }
 
 /* Magazine */
@@ -959,6 +961,12 @@ textarea {
 .modalbox h2 {
   font: 600 32px/1.2 var(--font-fraunces), Fraunces, serif;
   margin: 7px 0;
+  color: var(--ink);
+}
+
+.modalbox h3 {
+  font: 600 20px/1.3 var(--font-fraunces), Fraunces, Georgia, serif;
+  margin: 18px 0 8px;
   color: var(--ink);
 }
 

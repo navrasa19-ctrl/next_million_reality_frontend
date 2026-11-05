@@ -49,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" className={`${fraunces.variable} ${instrumentSans.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${fraunces.variable} ${instrumentSans.variable}`}>
       <body className="antialiased min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)]">
         <AppProvider>
           {/* Top Sourced Pricing Pulse */}

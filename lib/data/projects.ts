@@ -6,7 +6,7 @@ export const PROJECTS: Project[] = [
     name: 'Aranya Heights',
     slug: 'aranya-heights',
     builderId: 'northstar-habitat',
-    builderName: 'Northstar Habitat',
+    builderName: 'Northstar Habitat (fictional)',
     marketSlug: 'dwarka-expressway',
     marketName: 'Dwarka Expressway',
     status: 'Under construction',
@@ -15,7 +15,7 @@ export const PROJECTS: Project[] = [
     grade: 'B',
     budgetBand: '₹1.25–2.10 Cr',
     unitTypes: '2 & 3 BHK',
-    reraNumber: 'HRERA-GGM-REP-2024-0412',
+    reraNumber: 'HRERA-GGM-DEMO-001',
     possession: 'Dec 2028',
     launchDate: 'Feb 2024',
     scenarios: {
@@ -24,7 +24,8 @@ export const PROJECTS: Project[] = [
       optimistic: 10.0
     },
     assumptions: 'Assumes completion of Sector 88 arterial link by Q3 2027 and stable commercial office absorption along the expressway.',
-    summary: 'A 14-acre gated development featuring 6 high-rise towers in Sector 104 with direct 60-meter sector road access to Dwarka Expressway.',
+    summary: 'A fictional mid-to-premium residential project profile used to demonstrate how verified evidence and assumptions could be presented.',
+    risk: 'Possession timeline and final specifications require independent verification.',
     layerScores: {
       builder: 76,
       price: 81,
@@ -55,7 +56,7 @@ export const PROJECTS: Project[] = [
     name: 'Meadowline Residences',
     slug: 'meadowline-residences',
     builderId: 'cedarstone-developers',
-    builderName: 'Cedarstone Developers',
+    builderName: 'Cedarstone Developers (fictional)',
     marketSlug: 'golf-course-extension',
     marketName: 'Golf Course Extension',
     status: 'Ready',
@@ -64,7 +65,7 @@ export const PROJECTS: Project[] = [
     grade: 'A',
     budgetBand: '₹1.80–3.40 Cr',
     unitTypes: '3 & 4 BHK',
-    reraNumber: 'HRERA-GGM-REP-2021-0189',
+    reraNumber: 'HRERA-GGM-DEMO-002',
     possession: 'Ready to move',
     launchDate: 'Mar 2021',
     scenarios: {
@@ -73,7 +74,8 @@ export const PROJECTS: Project[] = [
       optimistic: 8.5
     },
     assumptions: 'Ready inventory commanding premium rental yields of 4.2% from corporate tenants; appreciation driven by mature civic infrastructure.',
-    summary: 'Low-density ready-to-move luxury community spanning 18 acres in Sector 63 with full OC, operational 45,000 sq ft clubhouse, and 82% occupancy.',
+    summary: 'A fictional ready-home profile illustrating a stronger sample score with remaining due-diligence checks.',
+    risk: 'Actual transaction prices, maintenance costs and occupancy should be checked.',
     layerScores: {
       builder: 88,
       price: 82,
@@ -104,7 +106,7 @@ export const PROJECTS: Project[] = [
     name: 'Orbit Greens',
     slug: 'orbit-greens',
     builderId: 'asterline-realty',
-    builderName: 'Asterline Realty',
+    builderName: 'Asterline Realty (fictional)',
     marketSlug: 'new-gurgaon',
     marketName: 'New Gurgaon',
     status: 'Under construction',
@@ -113,7 +115,7 @@ export const PROJECTS: Project[] = [
     grade: 'B',
     budgetBand: '₹78 L–1.35 Cr',
     unitTypes: '2 & 3 BHK',
-    reraNumber: 'HRERA-GGM-REP-2023-0590',
+    reraNumber: 'HRERA-GGM-DEMO-003',
     possession: 'Jun 2029',
     launchDate: 'Aug 2023',
     scenarios: {
@@ -122,7 +124,8 @@ export const PROJECTS: Project[] = [
       optimistic: 9.0
     },
     assumptions: 'Value-oriented proposition dependent on GMDA master stormwater line installation and commercial expansion in Sectors 89 & 90.',
-    summary: 'Affordable luxury mid-density development in Sector 89 offering accessible entry pricing for first-time buyers and long-term rental investors.',
+    summary: 'A fictional value-oriented project profile for demonstrating the listing and report experience.',
+    risk: 'Early-stage delivery, local infrastructure timing and resale liquidity are key diligence items.',
     layerScores: {
       builder: 65,
       price: 74,
@@ -152,7 +155,7 @@ export const PROJECTS: Project[] = [
     name: 'Summit Court',
     slug: 'summit-court',
     builderId: 'elmcrest-estates',
-    builderName: 'Elmcrest Estates',
+    builderName: 'Elmcrest Estates (fictional)',
     marketSlug: 'spr-corridor',
     marketName: 'SPR Corridor',
     status: 'Under construction',
@@ -161,7 +164,7 @@ export const PROJECTS: Project[] = [
     grade: 'A',
     budgetBand: '₹1.10–2.25 Cr',
     unitTypes: '2, 3 & 4 BHK',
-    reraNumber: 'HRERA-GGM-REP-2024-0331',
+    reraNumber: 'HRERA-GGM-DEMO-006',
     possession: 'Sep 2028',
     launchDate: 'Jan 2024',
     scenarios: {
@@ -170,7 +173,8 @@ export const PROJECTS: Project[] = [
       optimistic: 9.0
     },
     assumptions: 'Benefit from upcoming SPR elevated flyover and immediate adjacency to Sector 71 commercial IT campuses.',
-    summary: 'A 10.5-acre condominium project in Sector 70 featuring modern curtain-wall architecture, 3-tier clubhouse amenities, and high construction pace.',
+    summary: 'A fictional corridor project demonstrating a higher illustrative score while retaining explicit caveats.',
+    risk: 'Infrastructure completion dates and current construction progress should be confirmed.',
     layerScores: {
       builder: 84,
       price: 79,
@@ -199,7 +203,7 @@ export const PROJECTS: Project[] = [
     name: 'The Terraces at Sector 54',
     slug: 'the-terraces-sector-54',
     builderId: 'juniper-urban',
-    builderName: 'Juniper Urban',
+    builderName: 'Juniper Urban (fictional)',
     marketSlug: 'sector-54',
     marketName: 'Sector 54',
     status: 'Ready',
@@ -208,7 +212,7 @@ export const PROJECTS: Project[] = [
     grade: 'B',
     budgetBand: '₹2.60–4.80 Cr',
     unitTypes: '3 & 4 BHK',
-    reraNumber: 'HRERA-GGM-REP-2020-0092',
+    reraNumber: 'HRERA-GGM-DEMO-004',
     possession: 'Ready to move',
     launchDate: 'Oct 2020',
     scenarios: {
@@ -217,7 +221,8 @@ export const PROJECTS: Project[] = [
       optimistic: 7.5
     },
     assumptions: 'High baseline pricing caps percentage appreciation; stability guaranteed by unmatched neighborhood pedigree and high Aravali view premium.',
-    summary: 'Boutique condominium development nestled beside the Aravali biodiversity reserve in Sector 54, offering immediate occupancy and private terrace units.',
+    summary: 'A fictional established-neighbourhood profile showing how price context and return assumptions might be displayed.',
+    risk: 'Premium entry pricing can affect future returns; compare actual closed transactions.',
     layerScores: {
       builder: 78,
       price: 68,
@@ -247,7 +252,7 @@ export const PROJECTS: Project[] = [
     name: 'Springfield Park',
     slug: 'springfield-park',
     builderId: 'blueoak-living',
-    builderName: 'Blueoak Living',
+    builderName: 'Blueoak Living (fictional)',
     marketSlug: 'sohna-road',
     marketName: 'Sohna Road',
     status: 'Under construction',
@@ -256,7 +261,7 @@ export const PROJECTS: Project[] = [
     grade: 'C',
     budgetBand: '₹95 L–1.65 Cr',
     unitTypes: '2 & 3 BHK',
-    reraNumber: 'HRERA-GGM-REP-2023-0477',
+    reraNumber: 'HRERA-GGM-DEMO-005',
     possession: 'Mar 2029',
     launchDate: 'Nov 2023',
     scenarios: {
@@ -265,7 +270,8 @@ export const PROJECTS: Project[] = [
       optimistic: 8.0
     },
     assumptions: 'High uncertainty band due to slower infrastructure expansion in South of Gurgaon; dependent on industrial park job growth.',
-    summary: 'Suburban township project offering golf-view mid-rise apartments along Sohna Road with extensive landscape reserves and sports academies.',
+    summary: 'A fictional project with a more cautious sample score, used to demonstrate risk-forward presentation.',
+    risk: 'Builder delivery record, commute assumptions and competing supply need careful review.',
     layerScores: {
       builder: 56,
       price: 64,
