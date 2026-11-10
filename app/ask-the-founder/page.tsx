@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FOUNDER_QA } from '@/lib/data/founder-qa';
 import { FounderQA } from '@/types';
+import { getFounderQA } from '@/lib/api/services';
 import { 
   MessageSquare, 
   Search, 
@@ -15,6 +16,18 @@ export default function AskTheFounderPage() {
   const [qaList, setQaList] = useState<FounderQA[]>(FOUNDER_QA);
   const [search, setSearch] = useState('');
   const [selectedTopic, setSelectedTopic] = useState<string>('All');
+
+  useEffect(() => {
+    let active = true;
+    getFounderQA().then((items) => {
+      if (active && items.length > 0) {
+        setQaList(items);
+      }
+    }).catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Submit form state
   const [askerName, setAskerName] = useState('');

@@ -1,12 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useApp } from '@/lib/context/AppContext';
 import { PROJECTS } from '@/lib/data/projects';
+import { Project } from '@/types';
+import { getProjects } from '@/lib/api/services';
 
 export default function ListingsPage() {
   const { openRequestModal, openQuickView } = useApp();
+  const [projects, setProjects] = useState<Project[]>(PROJECTS);
 
   const [search, setSearch] = useState('');
   const [marketFilter, setMarketFilter] = useState('');
@@ -14,7 +17,19 @@ export default function ListingsPage() {
   const [gradeFilter, setGradeFilter] = useState('');
   const [sortBy, setSortBy] = useState<'appreciation' | 'score' | 'priceAsc' | 'priceDesc'>('appreciation');
 
-  const filtered = PROJECTS.filter((p) => {
+  useEffect(() => {
+    let active = true;
+    getProjects().then((items) => {
+      if (active && items.length > 0) {
+        setProjects(items);
+      }
+    }).catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const filtered = projects.filter((p) => {
     const matchesSearch =
       p.name.toLowerCase().includes(search.toLowerCase()) ||
       p.builderName.toLowerCase().includes(search.toLowerCase()) ||

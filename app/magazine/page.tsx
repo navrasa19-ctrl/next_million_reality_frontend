@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { MAGAZINE_ISSUES } from '@/lib/data/magazine';
+import { subscribeMagazine } from '@/lib/api/services';
 
 export default function MagazinePage() {
   const [email, setEmail] = useState('');
@@ -11,6 +12,7 @@ export default function MagazinePage() {
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubscribed(true);
+    subscribeMagazine({ email }).catch(() => {});
   };
 
   return (

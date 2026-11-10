@@ -1,20 +1,31 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useApp } from '@/lib/context/AppContext';
 import { PROJECTS } from '@/lib/data/projects';
 import { BUILDERS } from '@/lib/data/builders';
+import { Project } from '@/types';
+import { getProjects } from '@/lib/api/services';
 
 export default function HomePage() {
   const { openRequestModal, openQuickView } = useApp();
+  const [projects, setProjects] = useState<Project[]>(PROJECTS);
+
+  useEffect(() => {
+    let active = true;
+    getProjects().then((items) => {
+      if (active && items.length > 0) setProjects(items);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   // Project filtering
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedMarket, setSelectedMarket] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('');
 
-  const filteredProjects = PROJECTS.filter((p) => {
+  const filteredProjects = projects.filter((p) => {
     const matchesSearch =
       p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.builderName.toLowerCase().includes(searchQuery.toLowerCase()) ||

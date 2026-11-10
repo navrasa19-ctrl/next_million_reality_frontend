@@ -2,10 +2,12 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { ReportRequest, DeveloperAuditEnquiry } from '@/types';
+import { submitReportRequest, getBackendHealth } from '@/lib/api/services';
 
 interface AppContextType {
   theme: 'dark' | 'light';
   toggleTheme: () => void;
+  isBackendConnected: boolean;
 
   // Request Report Modal
   isRequestModalOpen: boolean;
@@ -100,6 +102,18 @@ const INITIAL_ENQUIRIES: DeveloperAuditEnquiry[] = [
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [isBackendConnected, setIsBackendConnected] = useState(false);
+
+  // Check live backend connectivity
+  useEffect(() => {
+    let active = true;
+    getBackendHealth().then((h) => {
+      if (active) setIsBackendConnected(h.online);
+    }).catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Modals
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
@@ -211,6 +225,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     setReportRequests(prev => [newRequest, ...prev]);
     setUser({ name: req.fullName, phone: req.phone, email: req.email });
+
+    // Asynchronously dispatch to deployed backend API
+    submitReportRequest({
+      userType: req.userType,
+      name: req.fullName,
+      phone: req.phone,
+      projectName: req.projectName,
+      email: req.email,
+      consent: true,
+    }).then((res) => {
+      if (res.backendSynced && res.referenceNumber) {
+        // Update request with backend reference number if generated
+        setReportRequests(prev =>
+          prev.map(r => r.id === newRequest.id ? { ...r, referenceNumber: res.referenceNumber } : r)
+        );
+      }
+    }).catch(() => {});
+
     return { success: true, isFree, referenceNumber: refNum, request: newRequest };
   };
 
@@ -250,6 +282,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       value={{
         theme,
         toggleTheme,
+        isBackendConnected,
         isRequestModalOpen,
         selectedProjectForReport,
         openRequestModal,

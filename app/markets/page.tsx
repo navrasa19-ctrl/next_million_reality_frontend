@@ -1,9 +1,10 @@
 import React from 'react';
 import Link from 'next/link';
-import { MICRO_MARKETS } from '@/lib/data/markets';
+import { getMarkets } from '@/lib/api/services';
 import { MapPin, ArrowRight } from 'lucide-react';
 
-export default function MarketsHubPage() {
+export default async function MarketsHubPage() {
+  const markets = await getMarkets();
   const formatPrice = (p: number) => '₹' + p.toLocaleString('en-IN');
 
   return (
@@ -24,7 +25,7 @@ export default function MarketsHubPage() {
 
       {/* Markets Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {MICRO_MARKETS.map((market) => (
+        {markets.map((market) => (
           <div
             key={market.id}
             className="card-panel p-6 rounded-lg flex flex-col justify-between hover:border-[var(--bright)]/60 transition-all duration-300 space-y-6"

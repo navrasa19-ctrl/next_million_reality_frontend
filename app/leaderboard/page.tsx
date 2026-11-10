@@ -1,17 +1,32 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { BUILDERS } from '@/lib/data/builders';
+import { Builder } from '@/types';
+import { getBuilders } from '@/lib/api/services';
 import { useApp } from '@/lib/context/AppContext';
 
 export default function LeaderboardPage() {
   const { openRequestModal } = useApp();
+  const [builders, setBuilders] = useState<Builder[]>(BUILDERS);
   const [search, setSearch] = useState('');
   const [gradeFilter, setGradeFilter] = useState('');
   const [sortBy, setSortBy] = useState<'score' | 'delivered' | 'established'>('score');
 
-  const filtered = BUILDERS.filter((b) => {
+  useEffect(() => {
+    let active = true;
+    getBuilders().then((items) => {
+      if (active && items.length > 0) {
+        setBuilders(items);
+      }
+    }).catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const filtered = builders.filter((b) => {
     const matchesSearch =
       b.name.toLowerCase().includes(search.toLowerCase()) ||
       b.headquarters.toLowerCase().includes(search.toLowerCase());
