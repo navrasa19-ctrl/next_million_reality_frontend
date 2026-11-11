@@ -5,11 +5,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BrandLogo } from './BrandLogo';
 import { useApp } from '@/lib/context/AppContext';
-import { 
-  Sun, 
-  Moon, 
-  Menu, 
-  X, 
+import {
+  Sun,
+  Moon,
+  Menu,
+  X,
   UserCircle
 } from 'lucide-react';
 
@@ -36,12 +36,13 @@ export const Navbar: React.FC = () => {
   const onHome = pathname === '/';
 
   const navLinks = [
-    { label: 'Listings', href: onHome ? '#listings' : '/#listings' },
-    { label: 'Score', href: onHome ? '#score' : '/#score' },
-    { label: 'Leaderboard', href: onHome ? '#leaderboard' : '/#leaderboard' },
+    { label: 'About us', href: onHome ? '#about' : '/#about' },
+    { label: 'Intelligence', href: onHome ? '#score' : '/#score' },
+    { label: 'Market Data', href: onHome ? '#markets' : '/#markets' },
     { label: 'Tools', href: onHome ? '#tools' : '/#tools' },
+    { label: 'Why Us?', href: onHome ? '#why-us' : '/#why-us' },
     { label: 'Magazine', href: onHome ? '#magazine' : '/#magazine' },
-    { label: 'Independence', href: onHome ? '#independence' : '/#independence' },
+    { label: 'Contact us', href: onHome ? '#contact' : '/#contact' },
   ];
 
   return (
@@ -51,16 +52,26 @@ export const Navbar: React.FC = () => {
         <BrandLogo />
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden xl:flex navlinks" aria-label="Main navigation">
+        <nav className="hidden lg:flex items-center gap-2.5 xl:gap-4 navlinks" aria-label="Main navigation">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="text-[var(--muted)] hover:text-[var(--gold)] transition-colors py-1 relative text-[13px] tracking-normal"
+              className="text-[var(--muted)] hover:text-[var(--gold)] transition-colors py-1 relative text-[12.5px] xl:text-[13px] font-medium tracking-normal whitespace-nowrap"
             >
               {link.label}
             </a>
           ))}
+
+          {/* Highlighted Listings Button at the Last Position */}
+          <Link
+            href="/listings"
+            className="nav-listings-btn ml-1"
+            title="Explore All Monitored Projects"
+          >
+            <span>Listings</span>
+            <span className="live-dot" />
+          </Link>
         </nav>
 
         {/* Actions */}
@@ -97,10 +108,10 @@ export const Navbar: React.FC = () => {
             <span aria-hidden="true">↗</span>
           </button>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Button - STRICTLY phone/mobile only */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="iconbtn xl:hidden"
+            className="iconbtn menu-toggle-btn"
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
           >
             {isMobileMenuOpen ? (
@@ -114,7 +125,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Menu Dropdown matching demo .mobilelinks */}
       {isMobileMenuOpen && (
-        <div className="wrap mobilelinks open xl:hidden border-t border-[var(--line)]">
+        <div className="wrap mobilelinks open lg:hidden border-t border-[var(--line)]">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -125,6 +136,19 @@ export const Navbar: React.FC = () => {
               {link.label === 'Independence' ? 'Independence policy' : link.label}
             </a>
           ))}
+
+          {/* Highlighted Listings Button at the Last Position for Mobile */}
+          <div className="pt-2">
+            <Link
+              href="/listings"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="nav-listings-btn justify-center text-center w-full py-2.5"
+            >
+              <span>Explore Project Listings</span>
+              <span className="live-dot" />
+            </Link>
+          </div>
+
           <div className="pt-3 border-t border-[var(--line)] flex flex-col gap-2">
             <Link
               href="/account"
@@ -133,13 +157,6 @@ export const Navbar: React.FC = () => {
             >
               <UserCircle className="w-3.5 h-3.5 text-[var(--bright)]" />
               <span>User Dashboard & Past Reports</span>
-            </Link>
-            <Link
-              href="/listings"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="text-xs text-[var(--muted)] hover:text-[var(--gold)] flex items-center gap-2 py-1"
-            >
-              <span>Full Project Archive & Filter Table →</span>
             </Link>
           </div>
         </div>

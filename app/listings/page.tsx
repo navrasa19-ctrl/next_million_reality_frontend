@@ -62,10 +62,14 @@ export default function ListingsPage() {
         {/* Section Header */}
         <div className="sectionhead">
           <div>
-            <div className="eyebrow">Gurgaon index</div>
-            <h1>Tracked developments &amp; preliminary ratings.</h1>
+            <div className="eyebrow">Explore the market</div>
+            <h1 style={{ font: '600 clamp(32px, 4vw, 44px)/1.1 var(--font-fraunces), serif', letterSpacing: '-0.03em', margin: '8px 0 12px', color: 'var(--ink)' }}>
+              Projects worth a closer look.
+            </h1>
           </div>
-          <span className="tagline">Objective assessment before sales dialogue</span>
+          <p style={{ color: 'var(--muted)', fontSize: '15px', maxWidth: '520px', lineHeight: 1.6 }}>
+            Browse through a research lens. Every listing shows its NextMillion Score — whatever the commercial terms.
+          </p>
         </div>
 
         {/* Filters and Controls */}

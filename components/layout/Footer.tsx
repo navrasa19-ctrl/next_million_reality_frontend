@@ -1,71 +1,82 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import { BrandLogo } from './BrandLogo';
+import { useApp } from '@/lib/context/AppContext';
 
 export const Footer: React.FC = () => {
+  const { openRightOfReply, openRequestModal } = useApp();
+
   return (
-    <footer className="footer">
+    <footer className="footer" style={{ borderTop: '1px solid var(--line)', background: 'var(--card)', padding: '60px 0 40px' }}>
       <div className="wrap">
-        <div className="footgrid">
-          {/* Brand Column */}
-          <div className="space-y-3">
-            <BrandLogo size="md" />
-            <p className="tagline">“We look beyond the sales pitch.”</p>
-            <p className="text-xs text-[var(--muted)] leading-relaxed max-w-sm">
-              NextMillion Realty is an independent real estate intelligence agency for the Gurgaon market. Evidence before opinion, ranges over false certainties, and zero developer commissions.
-            </p>
-            <div className="text-[11px] text-[var(--muted)] space-y-1 pt-1">
-              <p>Gurgaon, Haryana 122002, India</p>
-              <p>intelligence@nextmillionrealty.in</p>
-              <p className="text-[var(--gold)] font-medium">Strict Independence Wall · 0% Developer Commission</p>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(280px, 1.4fr) 1fr 1fr', gap: '48px', alignItems: 'start' }} className="footgrid-new">
+          {/* Column 1: Brand & Disclaimer */}
+          <div className="space-y-4">
+            <BrandLogo size="lg" variant="vertical" href="/" />
+            <div style={{ color: 'var(--muted)', fontSize: '13px', lineHeight: 1.6, marginTop: '16px' }}>
+              <p style={{ margin: '0 0 4px', color: 'var(--ink)' }}>We look beyond the sales pitch.</p>
+              <p style={{ margin: '0 0 16px' }}>Gurgaon, Haryana, India</p>
+              <p style={{ margin: 0, fontSize: '12px', opacity: 0.85, maxWidth: '420px', lineHeight: 1.65 }}>
+                © 2026 NextMillion Realty. All rights reserved. All appreciation figures are projections based on stated assumptions, not guarantees or investment advice. Verify details independently.
+              </p>
             </div>
           </div>
 
-          {/* Column 1: Intelligence */}
+          {/* Column 2: Explore */}
           <div>
-            <h4>Intelligence</h4>
-            <Link href="/listings">Project Listings</Link>
-            <Link href="/score">NextMillion Score</Link>
-            <Link href="/leaderboard">Public Leaderboard</Link>
-            <Link href="/markets">Micro-markets</Link>
-            <Link href="/builders">Builders Directory</Link>
+            <h4 style={{ font: '600 16px var(--font-fraunces), serif', color: 'var(--ink)', margin: '0 0 18px', letterSpacing: '-0.01em' }}>
+              Explore
+            </h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '11px', fontSize: '13px' }}>
+              <Link href="/listings" className="text-[var(--muted)] hover:text-[var(--gold)] transition-colors">
+                Listings
+              </Link>
+              <Link href="/#score" className="text-[var(--muted)] hover:text-[var(--gold)] transition-colors">
+                NextMillion Score
+              </Link>
+              <Link href="/#leaderboard" className="text-[var(--muted)] hover:text-[var(--gold)] transition-colors">
+                Leaderboard
+              </Link>
+              <Link href="/#tools" className="text-[var(--muted)] hover:text-[var(--gold)] transition-colors">
+                Tools
+              </Link>
+              <Link href="/#magazine" className="text-[var(--muted)] hover:text-[var(--gold)] transition-colors">
+                Magazine
+              </Link>
+            </div>
           </div>
 
-          {/* Column 2: Tools & Journal */}
+          {/* Column 3: Trust */}
           <div>
-            <h4>Tools & Journal</h4>
-            <Link href="/tools/appreciation-calculator">Appreciation Calculator</Link>
-            <Link href="/tools/compare">Project Comparator</Link>
-            <Link href="/magazine">The Journal</Link>
-            <Link href="/ask-the-founder">Ask the Founder</Link>
-            <Link href="/sample-report">Sample Report Card</Link>
-          </div>
-
-          {/* Column 3: Governance */}
-          <div>
-            <h4>Governance</h4>
-            <Link href="/methodology">Methodology v1.0</Link>
-            <Link href="/independence-policy">Independence Policy</Link>
-            <Link href="/pricing">Pricing & Tiers</Link>
-            <Link href="/developers">Developer Audits</Link>
-            <Link href="/about">About Us</Link>
-          </div>
-        </div>
-
-        {/* Regulatory Disclaimer */}
-        <div className="border-t border-[var(--line)] mt-8 pt-6">
-          <p className="disclaimer">
-            <strong>Mandatory Regulatory & Investment Disclaimer:</strong> All project names, builders, prices, scores, grades, RERA references and appreciation scenarios on this platform are research intelligence and mathematical scenarios based on stated assumptions, Haryana RERA public records, and sub-registrar transaction benchmarks. They are not investment advice or guaranteed returns. Real estate values fluctuate. Buyers must independently verify all approvals before committing funds.
-          </p>
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="footbottom">
-          <span>© 2026 NextMillion Realty. Independent research intelligence. Zero developer commissions.</span>
-          <div className="flex items-center gap-4 flex-wrap">
-            <Link href="/privacy" className="hover:text-[var(--gold)] transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-[var(--gold)] transition-colors">Terms of Service</Link>
-            <Link href="/disclaimer" className="hover:text-[var(--gold)] transition-colors">Regulatory Disclaimer</Link>
+            <h4 style={{ font: '600 16px var(--font-fraunces), serif', color: 'var(--ink)', margin: '0 0 18px', letterSpacing: '-0.01em' }}>
+              Trust
+            </h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '11px', fontSize: '13px' }}>
+              <Link href="/#independence" className="text-[var(--muted)] hover:text-[var(--gold)] transition-colors">
+                Independence policy
+              </Link>
+              <Link href="/sample-report" className="text-[var(--muted)] hover:text-[var(--gold)] transition-colors">
+                Sample report
+              </Link>
+              <button
+                type="button"
+                onClick={() => openRequestModal()}
+                style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', cursor: 'pointer', font: 'inherit' }}
+                className="text-[var(--muted)] hover:text-[var(--gold)] transition-colors"
+              >
+                Request a report
+              </button>
+              <button
+                type="button"
+                onClick={() => openRightOfReply()}
+                style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', cursor: 'pointer', font: 'inherit' }}
+                className="text-[var(--muted)] hover:text-[var(--gold)] transition-colors"
+              >
+                Corrections and right of reply
+              </button>
+            </div>
           </div>
         </div>
       </div>
