@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Fraunces, Instrument_Sans } from "next/font/google";
+import { Playfair_Display, Work_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/lib/context/AppContext";
 import { PricingPulse } from "@/components/layout/PricingPulse";
@@ -10,15 +10,21 @@ import { RequestReportModal } from "@/components/modals/RequestReportModal";
 import { ProjectQuickViewModal } from "@/components/modals/ProjectQuickViewModal";
 import { RightOfReplyModal } from "@/components/modals/RightOfReplyModal";
 
-const fraunces = Fraunces({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-playfair",
   display: "swap",
 });
 
-const instrumentSans = Instrument_Sans({
+const workSans = Work_Sans({
   subsets: ["latin"],
-  variable: "--font-instrument",
+  variable: "--font-work-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -49,8 +55,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${fraunces.variable} ${instrumentSans.variable}`}>
-      <body className="antialiased min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)]">
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${playfair.variable} ${workSans.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="antialiased min-h-screen flex flex-col bg-[#0A0B0E] text-[#F4F4F0] font-sans selection:bg-[#D9B878]/30 selection:text-[#F4F4F0]">
         <AppProvider>
           {/* Top Sourced Pricing Pulse */}
           <PricingPulse />

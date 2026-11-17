@@ -35,6 +35,7 @@ export const Navbar: React.FC = () => {
 
   const onHome = pathname === '/';
 
+  // EXACT original navigation fields as requested
   const navLinks = [
     { label: 'About us', href: onHome ? '#about' : '/#about' },
     { label: 'Intelligence', href: onHome ? '#score' : '/#score' },
@@ -46,18 +47,18 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <header className={`header ${isScrolled ? 'shadow-sm' : ''}`}>
+    <header className={`header ${isScrolled ? 'shadow-lg' : ''}`}>
       <div className="wrap nav">
-        {/* Brand */}
-        <BrandLogo />
+        {/* Brand Lockup */}
+        <BrandLogo size="md" />
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-2.5 xl:gap-4 navlinks" aria-label="Main navigation">
+        {/* Desktop Navigation Links styled with Emergent theme */}
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 navlinks" aria-label="Main navigation">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="text-[var(--muted)] hover:text-[var(--gold)] transition-colors py-1 relative text-[12.5px] xl:text-[13px] font-medium tracking-normal whitespace-nowrap"
+              className="text-[#A1A5B0] hover:text-[#D9B878] transition-colors duration-200 py-1 font-mono text-[11px] tracking-[0.16em] uppercase whitespace-nowrap"
             >
               {link.label}
             </a>
@@ -75,15 +76,15 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           {/* Account link */}
           <Link
             href="/account"
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs text-[var(--muted)] hover:text-[var(--gold)] transition-colors p-2 rounded hover:bg-[var(--card)] border border-transparent hover:border-[var(--line)]"
+            className="hidden sm:inline-flex items-center gap-1.5 text-xs text-[#A1A5B0] hover:text-[#D9B878] transition-colors p-2 rounded-full hover:bg-white/5"
             title="User Dashboard & Reports"
           >
             <UserCircle className="w-4 h-4" />
-            <span className="hidden md:inline">Account</span>
+            <span className="hidden xl:inline font-mono text-[11px] tracking-wider uppercase">Account</span>
           </Link>
 
           {/* Theme Toggle Button */}
@@ -93,16 +94,16 @@ export const Navbar: React.FC = () => {
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           >
             {theme === 'dark' ? (
-              <Sun className="w-4 h-4 text-[#f0cf7a]" />
+              <Sun className="w-4 h-4 text-[#D9B878]" />
             ) : (
-              <Moon className="w-4 h-4 text-[#8a5f14]" />
+              <Moon className="w-4 h-4 text-[#A8823F]" />
             )}
           </button>
 
-          {/* Primary CTA */}
+          {/* Primary CTA with original text */}
           <button
             onClick={() => openRequestModal()}
-            className="btn gold"
+            className="nav-cta-btn"
           >
             <span>Get free report</span>
             <span aria-hidden="true">↗</span>
@@ -115,7 +116,7 @@ export const Navbar: React.FC = () => {
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
           >
             {isMobileMenuOpen ? (
-              <X className="w-4 h-4 text-[var(--gold)]" />
+              <X className="w-4 h-4 text-[#D9B878]" />
             ) : (
               <Menu className="w-4 h-4" />
             )}
@@ -123,21 +124,21 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown matching demo .mobilelinks */}
+      {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="wrap mobilelinks open lg:hidden border-t border-[var(--line)]">
+        <div className="wrap mobilelinks open lg:hidden border-t border-white/10 py-4 bg-[#0A0B0E]">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="py-1"
+              className="py-1.5 text-sm text-[#A1A5B0] hover:text-[#D9B878]"
             >
-              {link.label === 'Independence' ? 'Independence policy' : link.label}
+              {link.label}
             </a>
           ))}
 
-          {/* Highlighted Listings Button at the Last Position for Mobile */}
+          {/* Highlighted Listings Button for Mobile */}
           <div className="pt-2">
             <Link
               href="/listings"
@@ -149,13 +150,13 @@ export const Navbar: React.FC = () => {
             </Link>
           </div>
 
-          <div className="pt-3 border-t border-[var(--line)] flex flex-col gap-2">
+          <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
             <Link
               href="/account"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="text-xs text-[var(--muted)] hover:text-[var(--gold)] flex items-center gap-2 py-1"
+              className="text-xs text-[#A1A5B0] hover:text-[#D9B878] flex items-center gap-2 py-1"
             >
-              <UserCircle className="w-3.5 h-3.5 text-[var(--bright)]" />
+              <UserCircle className="w-4 h-4 text-[#D9B878]" />
               <span>User Dashboard & Past Reports</span>
             </Link>
           </div>

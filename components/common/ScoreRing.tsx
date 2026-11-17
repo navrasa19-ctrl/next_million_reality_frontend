@@ -32,9 +32,9 @@ export const ScoreRing: React.FC<ScoreRingProps> = ({
           cx="50"
           cy="50"
           r={radius}
-          stroke="currentColor"
+          stroke="rgba(255, 255, 255, 0.08)"
           strokeWidth="6"
-          className="text-[#2f2411]/60 fill-none"
+          className="fill-none"
         />
         {/* Progress Arc */}
         <circle
@@ -50,9 +50,9 @@ export const ScoreRing: React.FC<ScoreRingProps> = ({
         />
         <defs>
           <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#fbe7a6" />
-            <stop offset="50%" stopColor="#d9a94f" />
-            <stop offset="100%" stopColor="#8a5f14" />
+            <stop offset="0%" stopColor="#F5E7C1" />
+            <stop offset="50%" stopColor="#D9B878" />
+            <stop offset="100%" stopColor="#A8823F" />
           </linearGradient>
         </defs>
       </svg>

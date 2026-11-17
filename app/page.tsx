@@ -133,7 +133,7 @@ export default function HomePage() {
             <button 
               className="btn gold" 
               onClick={() => openRequestModal()} 
-              style={{ padding: '14px 26px', fontSize: '13.5px', fontWeight: 600, borderRadius: '4px' }}
+              style={{ padding: '12px 26px', fontSize: '13.5px', fontWeight: 600, borderRadius: '9999px' }}
             >
               <span>Get your free report</span>
               <span aria-hidden="true">↗</span>
@@ -141,7 +141,7 @@ export default function HomePage() {
             <Link 
               className="btn outline" 
               href="/sample-report" 
-              style={{ padding: '14px 24px', fontSize: '13.5px', borderRadius: '4px' }}
+              style={{ padding: '12px 24px', fontSize: '13.5px', borderRadius: '9999px' }}
             >
               Explore a sample report
             </Link>
@@ -523,17 +523,17 @@ export default function HomePage() {
                     <p>
                       <b style={{ color: 'var(--ink)' }}>Sample base scenario:</b> {proj.scenarios.base}%/year
                     </p>
-                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                    <div className="grid grid-cols-2 gap-2.5 mt-4 pt-1">
                       <button
                         type="button"
-                        className="btn outline detail-btn"
+                        className="btn outline w-full text-xs font-semibold py-2 px-2 justify-center text-center h-9"
                         onClick={() => openQuickView(proj.id)}
                       >
                         View details
                       </button>
                       <button
                         type="button"
-                        className="btn gold"
+                        className="btn gold w-full text-xs font-semibold py-2 px-2 justify-center text-center h-9"
                         onClick={() => openRequestModal(proj.name)}
                       >
                         Request report ↗
@@ -795,9 +795,9 @@ export default function HomePage() {
                 flexDirection: 'column', 
                 alignItems: 'center', 
                 justifyContent: 'center', 
-                background: 'linear-gradient(145deg, #050402, #14110b)',
-                border: '1px solid var(--line)',
-                borderRadius: '6px',
+                background: 'linear-gradient(145deg, #111318, #0D0F14)',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+                borderRadius: '8px',
                 padding: '36px 24px',
                 position: 'relative'
               }}

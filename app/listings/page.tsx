@@ -219,17 +219,17 @@ export default function ListingsPage() {
                   <p>
                     <b style={{ color: 'var(--ink)' }}>Sample base scenario:</b> {proj.scenarios.base}%/year
                   </p>
-                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <div className="grid grid-cols-2 gap-2.5 mt-4 pt-1">
                     <button
                       type="button"
-                      className="btn outline detail-btn"
+                      className="btn outline w-full text-xs font-semibold py-2 px-2 justify-center text-center h-9"
                       onClick={() => openQuickView(proj.id)}
                     >
                       View details
                     </button>
                     <button
                       type="button"
-                      className="btn gold"
+                      className="btn gold w-full text-xs font-semibold py-2 px-2 justify-center text-center h-9"
                       onClick={() => openRequestModal(proj.name)}
                     >
                       Request report ↗

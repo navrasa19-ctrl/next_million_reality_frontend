@@ -63,28 +63,28 @@ export const SixLayerBreakdown: React.FC<SixLayerBreakdownProps> = ({
         {layers.map((layer) => (
           <div
             key={layer.key}
-            className="card-panel p-4 rounded flex flex-col justify-between hover:border-[#d9a94f]/50 transition-colors"
+            className="bg-[#0D0F14] border border-white/10 p-4 rounded-lg flex flex-col justify-between hover:border-[#D9B878]/50 transition-all duration-300"
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="text-xl text-[var(--bright)]" aria-hidden="true">
+                <span className="text-xl text-[#D9B878]" aria-hidden="true">
                   {layer.symbol}
                 </span>
-                <span className="font-mono text-sm font-bold text-[var(--bright)]">
+                <span className="font-mono text-sm font-semibold text-[#D9B878]">
                   {layer.score}/100
                 </span>
               </div>
-              <h4 className="font-serif font-semibold text-sm mt-3 text-[var(--ink)]">
+              <h4 className="font-display font-semibold text-sm mt-3 text-[#F4F4F0]">
                 {layer.name}
               </h4>
-              <p className="text-[11px] text-[var(--muted)] mt-1 line-clamp-3 leading-snug">
+              <p className="text-[11px] text-[#A1A5B0] mt-1 line-clamp-3 leading-snug">
                 {layer.desc}
               </p>
             </div>
 
-            <div className="w-full bg-[var(--soft)] h-1.5 rounded-full overflow-hidden mt-4 border border-[var(--line)]">
+            <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden mt-4 border border-white/10">
               <div
-                className="h-full bg-gradient-to-r from-[#d9a94f] to-[#f0cf7a] rounded-full transition-all duration-700"
+                className="h-full bg-gradient-to-r from-[#A8823F] via-[#D9B878] to-[#F5E7C1] rounded-full transition-all duration-700"
                 style={{ width: `${layer.score}%` }}
               />
             </div>
@@ -105,9 +105,9 @@ export const SixLayerBreakdown: React.FC<SixLayerBreakdownProps> = ({
             </span>
             <span className="font-mono font-bold text-[var(--bright)]">{layer.score}%</span>
           </div>
-          <div className="w-full bg-[var(--soft)] h-2 rounded-full overflow-hidden border border-[var(--line)]">
+          <div className="w-full bg-white/5 h-2 rounded-full overflow-hidden border border-white/10">
             <div
-              className="h-full bg-gradient-to-r from-[#8a5f14] via-[#d9a94f] to-[#f0cf7a] rounded-full transition-all duration-700"
+              className="h-full bg-gradient-to-r from-[#A8823F] via-[#D9B878] to-[#F5E7C1] rounded-full transition-all duration-700"
               style={{ width: `${layer.score}%` }}
             />
           </div>

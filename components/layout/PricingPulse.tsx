@@ -31,21 +31,26 @@ export const PricingPulse: React.FC = () => {
   const formatPrice = (p: number) => '₹' + p.toLocaleString('en-IN');
 
   return (
-    <div className="pulse" role="region" aria-label="Pricing Pulse Live Market Feeds">
-      <div className="wrap pulsein">
-        <span><strong>PRICING PULSE</strong></span>
+    <div className="pulse border-b border-white/5 bg-[#0A0B0E]" role="region" aria-label="Pricing Pulse Live Market Feeds">
+      <div className="wrap pulsein py-1">
+        <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#D9B878] font-semibold flex-none flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#D9B878] animate-pulse" />
+          PRICING PULSE
+        </span>
         {pulseData.map((item, idx) => (
           <Link
             key={idx}
             href="/markets"
-            className="hover:text-[var(--bright)] transition-colors inline-flex items-center gap-1.5 flex-none"
+            className="hover:text-[#D9B878] transition-colors inline-flex items-center gap-1.5 flex-none font-mono text-[11px] text-[#A1A5B0]"
           >
-            <span>{item.market}</span>
-            <strong>{formatPrice(item.price)}/sq ft</strong>
+            <span className="text-[#F4F4F0]">{item.market}</span>
+            <strong className="text-[#D9B878] font-normal">{formatPrice(item.price)}/sq ft</strong>
             <span className="text-emerald-400 text-[10px]">+{item.change1y}%</span>
           </Link>
         ))}
-        <small className="flex-none">Live values verified from Haryana sub-registrar deed records.</small>
+        <small className="flex-none font-mono text-[10px] tracking-wide text-[#646A78]">
+          Live values verified from Haryana sub-registrar deed records.
+        </small>
       </div>
     </div>
   );
