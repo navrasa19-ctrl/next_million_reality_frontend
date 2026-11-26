@@ -39,7 +39,7 @@ export const Navbar: React.FC = () => {
   const navLinks = [
     { label: 'About us', href: onHome ? '#about' : '/#about' },
     { label: 'Intelligence', href: onHome ? '#score' : '/#score' },
-    { label: 'Market Data', href: onHome ? '#markets' : '/#markets' },
+    { label: 'Markets', href: '/markets' },
     { label: 'Tools', href: onHome ? '#tools' : '/#tools' },
     { label: 'Why Us?', href: onHome ? '#why-us' : '/#why-us' },
     { label: 'Magazine', href: onHome ? '#magazine' : '/#magazine' },

@@ -19,14 +19,16 @@ interface ProjectPageProps {
 }
 
 export function generateStaticParams() {
-  return PROJECTS.map((p) => ({
+  const slugs = PROJECTS.map((p) => ({
     slug: p.slug,
   }));
+  slugs.push({ slug: 'the-terraces-sector-54' });
+  return slugs;
 }
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = PROJECTS.find((p) => p.slug === slug);
+  const project = PROJECTS.find((p) => p.slug === slug || (slug === 'the-terraces-sector-54' && p.slug === 'the-terraces'));
 
   if (!project) {
     notFound();
@@ -57,7 +59,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 {project.marketName}
               </span>
               <span className="text-[10px] uppercase font-bold px-2.5 py-1 rounded border border-[var(--line)] bg-[var(--soft)] text-[var(--ink)]">
-                {project.status}
+                {project.status === 'uc' ? 'Under construction' : project.status === 'ready' ? 'Ready to move' : project.status}
               </span>
               <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1 border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 rounded">
                 <ShieldCheck className="w-3 h-3" />

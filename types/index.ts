@@ -51,12 +51,19 @@ export interface Project {
   id: string;
   name: string;
   slug: string;
+  developer?: string;
   builderId: string;
   builderName: string;
   marketSlug: string;
   marketName: string;
-  status: 'Under construction' | 'Ready';
+  market?: string;
+  sector?: string;
+  status: 'Under construction' | 'Ready' | 'uc' | 'ready';
   pricePerSqFt: number;
+  pricePerSqft?: number;
+  minCr?: number;
+  maxCr?: number;
+  bhk?: number[];
   score: number;
   grade: 'A' | 'B' | 'C' | 'D';
   budgetBand: string;
@@ -64,6 +71,9 @@ export interface Project {
   reraNumber: string;
   possession: string;
   launchDate: string;
+  lo?: number;
+  base?: number;
+  hi?: number;
   scenarios: {
     conservative: number;
     base: number;
@@ -73,6 +83,10 @@ export interface Project {
   summary: string;
   risk?: string;
   layerScores: LayerScores;
+  layers?: Record<string, number>;
+  verification?: 'verified' | 'pending' | 'stale';
+  asOf?: string;
+  commercial?: boolean;
   riskFlags: string[];
   evidenceChecklist: string[];
   dataSources: Array<{

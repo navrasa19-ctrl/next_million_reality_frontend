@@ -1,39 +1,109 @@
-import { Project } from '@/types';
+import { LayerScores } from '@/types';
 
-export const PROJECTS: Project[] = [
-  {
-    id: 'aranya-heights',
-    name: 'Aranya Heights',
-    slug: 'aranya-heights',
-    builderId: 'northstar-habitat',
-    builderName: 'Northstar Habitat (fictional)',
-    marketSlug: 'dwarka-expressway',
-    marketName: 'Dwarka Expressway',
-    status: 'Under construction',
-    pricePerSqFt: 14500,
-    score: 78,
-    grade: 'B',
-    budgetBand: '₹1.25–2.10 Cr',
-    unitTypes: '2 & 3 BHK',
+export type Verification = "verified" | "pending" | "stale";
+export type Status = "uc" | "ready";
+export type Grade = "A" | "B" | "C" | "D";
+export type Layer = "Builder" | "Price" | "RERA" | "Market" | "Investment" | "Digital";
+
+export type Project = {
+  slug: string;
+  id: string;
+  name: string;
+  developer: string;
+  builderId: string;
+  builderName: string;
+  market: string;
+  marketName: string;
+  marketSlug: string;
+  sector: string;
+  status: Status;
+  /** "YYYY-MM", or "" when ready to move */
+  possession: string;
+  pricePerSqft: number;
+  pricePerSqFt: number;
+  /** Budget range in ₹ crore */
+  minCr: number;
+  maxCr: number;
+  budgetBand: string;
+  unitTypes: string;
+  bhk: number[];
+  score: number;
+  grade: Grade;
+  /** Projected appreciation per year (%) */
+  lo: number;
+  base: number;
+  hi: number;
+  scenarios: {
+    conservative: number;
+    base: number;
+    optimistic: number;
+  };
+  verification: Verification;
+  /** "YYYY-MM-DD", or "" when pending */
+  asOf: string;
+  commercial: boolean;
+  layers: Record<Layer, number>;
+  layerScores: LayerScores;
+  reraNumber: string;
+  launchDate: string;
+  assumptions: string;
+  summary: string;
+  risk?: string;
+  riskFlags: string[];
+  evidenceChecklist: string[];
+  dataSources: Array<{
+    name: string;
+    asOf: string;
+    url: string;
+  }>;
+};
+
+type Row = [
+  string, string, string, string, string, Status, string, number, number, number,
+  number[], number, number, number, number, Verification, string, boolean,
+];
+
+// Fictional sample data for design review. Replace with your API response.
+const ROWS: Row[] = [
+  ['aranya-heights','Aranya Heights','Northstar Habitat','Dwarka Expressway','Sector 106','uc','2028-12',14500,1.25,2.10,[2,3],78,4,7,10,'verified','2026-11-18',false],
+  ['meadowline-residences','Meadowline Residences','Cedarstone Developers','Golf Course Extension','Sector 63','ready','',18200,1.80,3.40,[3,4],84,3,6,8.5,'verified','2026-11-12',true],
+  ['summit-court','Summit Court','Elmcrest Estates','SPR Corridor','Sector 70','uc','2028-09',12600,1.10,2.25,[2,3,4],81,3.5,6.5,9,'pending','',false],
+  ['orbit-greens','Orbit Greens','Asterline Realty','New Gurgaon','Sector 89','uc','2029-06',9200,0.78,1.35,[2,3],66,2,5.5,9,'verified','2026-11-09',true],
+  ['the-terraces','The Terraces','Juniper Urban','Sector 54','Sector 54','ready','',24600,2.60,4.80,[3,4],73,2.5,5,7.5,'stale','2026-07-30',false],
+  ['springfield-park','Springfield Park','Blueoak Living','Sohna Road','Sector 33','uc','2029-03',10800,0.95,1.65,[2,3],59,1.5,4.5,8,'pending','',false],
+  ['lumen-towers','Lumen Towers','Northstar Habitat','Dwarka Expressway','Sector 111','uc','2028-06',13900,1.40,2.60,[3,4],80,4,7.5,10.5,'verified','2026-11-20',false],
+  ['banyan-crest','Banyan Crest','Cedarstone Developers','SPR Corridor','Sector 72','uc','2029-12',15200,2.10,3.90,[3,4],77,3,6.5,9.5,'pending','',true],
+  ['willowbrook','Willowbrook','Blueoak Living','New Gurgaon','Sector 92','ready','',8600,0.70,1.20,[2,3],62,2,4.5,7,'verified','2026-11-02',false],
+  ['aurelia-one','Aurelia One','Elmcrest Estates','Golf Course Extension','Sector 65','uc','2028-03',21500,3.20,5.60,[4],86,3,6,8,'verified','2026-11-15',false],
+  ['kestrel-point','Kestrel Point','Asterline Realty','Sohna Road','Sector 35','uc','2028-12',9800,0.85,1.50,[2,3],55,1,4,7.5,'stale','2026-08-14',false],
+  ['hazelwood-enclave','Hazelwood Enclave','Juniper Urban','Dwarka Expressway','Sector 104','ready','',12800,1.20,2.00,[2,3],74,3,5.5,8,'verified','2026-11-06',true]
+];
+
+const DEVELOPER_IDS: Record<string, string> = {
+  'Northstar Habitat': 'northstar-habitat',
+  'Cedarstone Developers': 'cedarstone-developers',
+  'Elmcrest Estates': 'elmcrest-estates',
+  'Asterline Realty': 'asterline-realty',
+  'Juniper Urban': 'juniper-urban',
+  'Blueoak Living': 'blueoak-living',
+};
+
+const MARKET_SLUG_MAP: Record<string, string> = {
+  'Dwarka Expressway': 'dwarka-expressway',
+  'Golf Course Extension': 'golf-course-extension',
+  'SPR Corridor': 'spr-corridor',
+  'New Gurgaon': 'new-gurgaon',
+  'Sector 54': 'sector-54',
+  'Sohna Road': 'sohna-road',
+};
+
+const EXTRA_PROJECT_DETAILS: Record<string, Partial<Project>> = {
+  'aranya-heights': {
     reraNumber: 'HRERA-GGM-DEMO-001',
-    possession: 'Dec 2028',
     launchDate: 'Feb 2024',
-    scenarios: {
-      conservative: 4.0,
-      base: 7.0,
-      optimistic: 10.0
-    },
     assumptions: 'Assumes completion of Sector 88 arterial link by Q3 2027 and stable commercial office absorption along the expressway.',
-    summary: 'A fictional mid-to-premium residential project profile used to demonstrate how verified evidence and assumptions could be presented.',
+    summary: 'A mid-to-premium residential project profile demonstrating verified evidence and rigorous absorption assumptions.',
     risk: 'Possession timeline and final specifications require independent verification.',
-    layerScores: {
-      builder: 76,
-      price: 81,
-      rera: 82,
-      market: 80,
-      investment: 77,
-      digital: 72
-    },
     riskFlags: [
       'Internal sector road widening currently pending municipal land transfer',
       'Phase 2 tower launches may create localized temporary supply overhang',
@@ -51,39 +121,12 @@ export const PROJECTS: Project[] = [
       { name: 'Sub-Registrar Registered Deed Registry', asOf: '01 Oct 2026', url: '#' }
     ]
   },
-  {
-    id: 'meadowline-residences',
-    name: 'Meadowline Residences',
-    slug: 'meadowline-residences',
-    builderId: 'cedarstone-developers',
-    builderName: 'Cedarstone Developers (fictional)',
-    marketSlug: 'golf-course-extension',
-    marketName: 'Golf Course Extension',
-    status: 'Ready',
-    pricePerSqFt: 18200,
-    score: 84,
-    grade: 'A',
-    budgetBand: '₹1.80–3.40 Cr',
-    unitTypes: '3 & 4 BHK',
+  'meadowline-residences': {
     reraNumber: 'HRERA-GGM-DEMO-002',
-    possession: 'Ready to move',
     launchDate: 'Mar 2021',
-    scenarios: {
-      conservative: 3.0,
-      base: 6.0,
-      optimistic: 8.5
-    },
     assumptions: 'Ready inventory commanding premium rental yields of 4.2% from corporate tenants; appreciation driven by mature civic infrastructure.',
-    summary: 'A fictional ready-home profile illustrating a stronger sample score with remaining due-diligence checks.',
+    summary: 'A ready-home profile illustrating strong composite scoring with verified occupancy certifications.',
     risk: 'Actual transaction prices, maintenance costs and occupancy should be checked.',
-    layerScores: {
-      builder: 88,
-      price: 82,
-      rera: 89,
-      market: 85,
-      investment: 78,
-      digital: 82
-    },
     riskFlags: [
       'Higher entry barrier per sq ft leaves limited scope for rapid speculative multiples',
       'Maintenance charges benchmarked at upper tier (₹5.2/sq ft/month)',
@@ -101,39 +144,33 @@ export const PROJECTS: Project[] = [
       { name: 'RWA Financial & Maintenance Audit 2026', asOf: '01 Sep 2026', url: '#' }
     ]
   },
-  {
-    id: 'orbit-greens',
-    name: 'Orbit Greens',
-    slug: 'orbit-greens',
-    builderId: 'asterline-realty',
-    builderName: 'Asterline Realty (fictional)',
-    marketSlug: 'new-gurgaon',
-    marketName: 'New Gurgaon',
-    status: 'Under construction',
-    pricePerSqFt: 9200,
-    score: 66,
-    grade: 'B',
-    budgetBand: '₹78 L–1.35 Cr',
-    unitTypes: '2 & 3 BHK',
+  'summit-court': {
+    reraNumber: 'HRERA-GGM-DEMO-006',
+    launchDate: 'Jan 2024',
+    assumptions: 'Benefit from upcoming SPR elevated flyover and immediate adjacency to Sector 71 commercial IT campuses.',
+    summary: 'A flagship corridor project demonstrating a high empirical score while retaining explicit caveats.',
+    risk: 'Infrastructure completion dates and current construction progress should be confirmed.',
+    riskFlags: [
+      'SPR elevated corridor construction may generate acoustic and dust disruption through 2027',
+      'High proportion of 2 BHK units may affect long-term exclusive luxury profile'
+    ],
+    evidenceChecklist: [
+      'Escrow account audited with 70% retention maintained strictly for construction costs',
+      'Tower structural work pacing 2 months ahead of initial schedule',
+      'Clear title certified by leading national law firm',
+      'Water and sewage connection sanction letters in place from GMDA'
+    ],
+    dataSources: [
+      { name: 'Haryana RERA Compliance Records', asOf: '12 Oct 2026', url: 'https://haryanarera.gov.in' },
+      { name: 'NextMillion Engineering Progress Audit', asOf: '20 Oct 2026', url: '#' }
+    ]
+  },
+  'orbit-greens': {
     reraNumber: 'HRERA-GGM-DEMO-003',
-    possession: 'Jun 2029',
     launchDate: 'Aug 2023',
-    scenarios: {
-      conservative: 2.0,
-      base: 5.5,
-      optimistic: 9.0
-    },
     assumptions: 'Value-oriented proposition dependent on GMDA master stormwater line installation and commercial expansion in Sectors 89 & 90.',
-    summary: 'A fictional value-oriented project profile for demonstrating the listing and report experience.',
+    summary: 'A value-oriented project profile for demonstrating rigorous micro-market modeling.',
     risk: 'Early-stage delivery, local infrastructure timing and resale liquidity are key diligence items.',
-    layerScores: {
-      builder: 65,
-      price: 74,
-      rera: 68,
-      market: 69,
-      investment: 63,
-      digital: 57
-    },
     riskFlags: [
       'Possession timeline revised once from Dec 2028 to Jun 2029 with RERA consent',
       'Public transport connectivity requires last-mile e-rickshaw or shared auto dependency',
@@ -150,87 +187,12 @@ export const PROJECTS: Project[] = [
       { name: 'Ground Price Check (4 Local Independent Brokers)', asOf: '19 Oct 2026', url: '#' }
     ]
   },
-  {
-    id: 'summit-court',
-    name: 'Summit Court',
-    slug: 'summit-court',
-    builderId: 'elmcrest-estates',
-    builderName: 'Elmcrest Estates (fictional)',
-    marketSlug: 'spr-corridor',
-    marketName: 'SPR Corridor',
-    status: 'Under construction',
-    pricePerSqFt: 12600,
-    score: 81,
-    grade: 'A',
-    budgetBand: '₹1.10–2.25 Cr',
-    unitTypes: '2, 3 & 4 BHK',
-    reraNumber: 'HRERA-GGM-DEMO-006',
-    possession: 'Sep 2028',
-    launchDate: 'Jan 2024',
-    scenarios: {
-      conservative: 3.5,
-      base: 6.5,
-      optimistic: 9.0
-    },
-    assumptions: 'Benefit from upcoming SPR elevated flyover and immediate adjacency to Sector 71 commercial IT campuses.',
-    summary: 'A fictional corridor project demonstrating a higher illustrative score while retaining explicit caveats.',
-    risk: 'Infrastructure completion dates and current construction progress should be confirmed.',
-    layerScores: {
-      builder: 84,
-      price: 79,
-      rera: 86,
-      market: 82,
-      investment: 79,
-      digital: 76
-    },
-    riskFlags: [
-      'SPR elevated corridor construction may generate acoustic and dust disruption through 2027',
-      'High proportion of 2 BHK units may affect long-term exclusive luxury profile'
-    ],
-    evidenceChecklist: [
-      'Escrow account audited with 70% retention maintained strictly for construction costs',
-      'Tower structural work pacing 2 months ahead of initial schedule',
-      'Clear title certified by leading national law firm',
-      'Water and sewage connection sanction letters in place from GMDA'
-    ],
-    dataSources: [
-      { name: 'Haryana RERA Compliance Records', asOf: '12 Oct 2026', url: 'https://haryanarera.gov.in' },
-      { name: 'NextMillion Engineering Progress Audit', asOf: '20 Oct 2026', url: '#' }
-    ]
-  },
-  {
-    id: 'the-terraces-sector-54',
-    name: 'The Terraces at Sector 54',
-    slug: 'the-terraces-sector-54',
-    builderId: 'juniper-urban',
-    builderName: 'Juniper Urban (fictional)',
-    marketSlug: 'sector-54',
-    marketName: 'Sector 54',
-    status: 'Ready',
-    pricePerSqFt: 24600,
-    score: 73,
-    grade: 'B',
-    budgetBand: '₹2.60–4.80 Cr',
-    unitTypes: '3 & 4 BHK',
+  'the-terraces': {
     reraNumber: 'HRERA-GGM-DEMO-004',
-    possession: 'Ready to move',
     launchDate: 'Oct 2020',
-    scenarios: {
-      conservative: 2.5,
-      base: 5.0,
-      optimistic: 7.5
-    },
     assumptions: 'High baseline pricing caps percentage appreciation; stability guaranteed by unmatched neighborhood pedigree and high Aravali view premium.',
-    summary: 'A fictional established-neighbourhood profile showing how price context and return assumptions might be displayed.',
+    summary: 'An established-neighbourhood profile showing how price context and return assumptions are modeled.',
     risk: 'Premium entry pricing can affect future returns; compare actual closed transactions.',
-    layerScores: {
-      builder: 78,
-      price: 68,
-      rera: 77,
-      market: 84,
-      investment: 64,
-      digital: 67
-    },
     riskFlags: [
       'Premium entry benchmark leaves narrow margin of error for capital growth',
       'Limited secondary transactions make price discovery slow and broker-dependent',
@@ -247,39 +209,12 @@ export const PROJECTS: Project[] = [
       { name: 'DTCP Haryana Zonal Land Masterplan', asOf: '15 Aug 2026', url: '#' }
     ]
   },
-  {
-    id: 'springfield-park',
-    name: 'Springfield Park',
-    slug: 'springfield-park',
-    builderId: 'blueoak-living',
-    builderName: 'Blueoak Living (fictional)',
-    marketSlug: 'sohna-road',
-    marketName: 'Sohna Road',
-    status: 'Under construction',
-    pricePerSqFt: 10800,
-    score: 59,
-    grade: 'C',
-    budgetBand: '₹95 L–1.65 Cr',
-    unitTypes: '2 & 3 BHK',
+  'springfield-park': {
     reraNumber: 'HRERA-GGM-DEMO-005',
-    possession: 'Mar 2029',
     launchDate: 'Nov 2023',
-    scenarios: {
-      conservative: 1.5,
-      base: 4.5,
-      optimistic: 8.0
-    },
     assumptions: 'High uncertainty band due to slower infrastructure expansion in South of Gurgaon; dependent on industrial park job growth.',
-    summary: 'A fictional project with a more cautious sample score, used to demonstrate risk-forward presentation.',
+    summary: 'A project with a more cautious sample score, demonstrating risk-forward presentation.',
     risk: 'Builder delivery record, commute assumptions and competing supply need careful review.',
-    layerScores: {
-      builder: 56,
-      price: 64,
-      rera: 62,
-      market: 61,
-      investment: 54,
-      digital: 57
-    },
     riskFlags: [
       'Milestone construction progress behind RERA projected chart by 5 months',
       'Customer forum grievance filed regarding delayed clubhouse foundation excavation',
@@ -295,5 +230,133 @@ export const PROJECTS: Project[] = [
       { name: 'NextMillion Engineering Site Audit', asOf: '21 Oct 2026', url: '#' }
     ]
   }
-];
+};
 
+export const PROJECTS: Project[] = ROWS.map((r, i) => {
+  const slug = r[0];
+  const name = r[1];
+  const developer = r[2];
+  const market = r[3];
+  const sector = r[4];
+  const status: Status = r[5];
+  const possession = r[6];
+  const pricePerSqft = r[7];
+  const minCr = r[8];
+  const maxCr = r[9];
+  const bhk = r[10];
+  const score = r[11];
+  const lo = r[12];
+  const base = r[13];
+  const hi = r[14];
+  const verification: Verification = r[15];
+  const asOf = r[16];
+  const commercial = r[17];
+
+  const grade: Grade = score >= 80 ? "A" : score >= 65 ? "B" : score >= 50 ? "C" : "D";
+
+  // Sample layer scores derived from the total
+  const layerVal = (k: number) => Math.max(40, Math.min(96, score + ((i * 7 + k * 13) % 17) - 8));
+  const layers: Record<Layer, number> = {
+    Builder: layerVal(1),
+    Price: layerVal(2),
+    RERA: layerVal(3),
+    Market: layerVal(4),
+    Investment: layerVal(5),
+    Digital: layerVal(6),
+  };
+
+  const layerScores: LayerScores = {
+    builder: layers.Builder,
+    price: layers.Price,
+    rera: layers.RERA,
+    market: layers.Market,
+    investment: layers.Investment,
+    digital: layers.Digital,
+  };
+
+  const budgetText = (min: number, max: number) => {
+    const n = (v: number) => (v < 1 ? String(Math.round(v * 100)) : v.toFixed(2).replace(/\.?0+$/, ''));
+    if (min >= 1) return `₹${n(min)}–${n(max)} Cr`;
+    if (max < 1) return `₹${n(min)}–${n(max)} L`;
+    return `₹${n(min)} L–${n(max)} Cr`;
+  };
+
+  const extra = EXTRA_PROJECT_DETAILS[slug] || {
+    reraNumber: `HRERA-GGM-2024-${100 + i}`,
+    launchDate: 'Jan 2024',
+    assumptions: `Appreciation modeled based on corridor transit deliveries and regional demand indicators for ${market}.`,
+    summary: `${name} is an active residential development in ${sector}, ${market}, monitored under NextMillion's six-layer diligence standard.`,
+    risk: 'Independent verification advised for site delivery milestones and final deed execution.',
+    riskFlags: [
+      `Infrastructure timeline for ${sector} dependent on GMDA municipal sanction`,
+      'Price realization indexed against corridor benchmark supply'
+    ],
+    evidenceChecklist: [
+      'HRERA project registration verified and active',
+      'Escrow bank account compliance documented',
+      'Parent parcel title documents reviewed'
+    ],
+    dataSources: [
+      { name: 'HRERA Public Compliance Records', asOf: asOf || 'Oct 2026', url: 'https://haryanarera.gov.in' },
+      { name: 'NextMillion Market Ground Survey', asOf: asOf || 'Oct 2026', url: '#' }
+    ]
+  };
+
+  return {
+    slug,
+    id: slug,
+    name,
+    developer,
+    builderId: DEVELOPER_IDS[developer] || developer.toLowerCase().replace(/\s+/g, '-'),
+    builderName: developer,
+    market,
+    marketName: market,
+    marketSlug: MARKET_SLUG_MAP[market] || market.toLowerCase().replace(/\s+/g, '-'),
+    sector,
+    status,
+    possession: possession || (status === 'ready' ? 'Ready to move' : 'Dec 2028'),
+    pricePerSqft,
+    pricePerSqFt: pricePerSqft,
+    minCr,
+    maxCr,
+    budgetBand: budgetText(minCr, maxCr),
+    unitTypes: `${bhk.join(' & ')} BHK`,
+    bhk,
+    score,
+    grade,
+    lo,
+    base,
+    hi,
+    scenarios: {
+      conservative: lo,
+      base,
+      optimistic: hi,
+    },
+    verification,
+    asOf,
+    commercial,
+    layers,
+    layerScores,
+    reraNumber: extra.reraNumber || `HRERA-GGM-${200 + i}`,
+    launchDate: extra.launchDate || 'Jan 2024',
+    assumptions: extra.assumptions || `Corridor absorption modeled under baseline municipal expansion.`,
+    summary: extra.summary || `${name} in ${sector}, ${market}.`,
+    risk: extra.risk,
+    riskFlags: extra.riskFlags || [],
+    evidenceChecklist: extra.evidenceChecklist || [],
+    dataSources: extra.dataSources || []
+  };
+});
+
+/** Maps the ?market= slug used by the Markets page to a market name. */
+export const MARKET_SLUGS: Record<string, string> = {
+  "dwarka-expressway": "Dwarka Expressway",
+  "golf-course-road": "Golf Course Road",
+  "golf-course-extension": "Golf Course Extension",
+  spr: "SPR Corridor",
+  "new-gurgaon": "New Gurgaon",
+  "sohna-road": "Sohna Road",
+  sohna: "Sohna",
+  "old-gurgaon": "Old Gurgaon",
+  "sector-54": "Sector 54",
+};
