@@ -875,21 +875,9 @@ function Listings({ initialMarket }: { initialMarket: string | null }) {
                     Try a wider budget, another micro-market or a lower minimum score. You can also request a report for
                     a project we don’t track yet.
                   </p>
-                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                    <button
-                      type="button"
-                      className="btn outline detail-btn"
-                      onClick={() => openQuickView(proj.id)}
-                    >
-                      View details
-                    </button>
-                    <button
-                      type="button"
-                      className="btn gold"
-                      onClick={() => openRequestModal(proj.name)}
-                    >
-                      Request report ↗
-                    </button>
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
+                    <button className="btn" type="button" onClick={clearAll}>Clear all filters</button>
+                    <Link className="btn btn-gold" href="/request-report">Request a project ↗</Link>
                   </div>
                 </div>
               ) : (
