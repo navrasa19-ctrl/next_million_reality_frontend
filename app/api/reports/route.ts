@@ -1,39 +1,21 @@
 import { NextResponse } from 'next/server';
-import { PROJECTS } from '@/lib/data/projects';
+import { submitReportRequest } from '@/lib/api/services';
 
 export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-    const { projectName, userType, fullName, phone, email } = body;
-
-    if (!projectName || !fullName || !phone) {
-      return NextResponse.json(
-        { error: 'Missing required fields (projectName, fullName, phone)' },
-        { status: 400 }
-      );
-    }
-
-    const refNumber = `NMR-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-    const matchedProject = PROJECTS.find((p) => p.name.toLowerCase() === projectName.toLowerCase());
-
-    return NextResponse.json({
-      success: true,
-      referenceNumber: refNumber,
-      projectName,
-      matchedProjectId: matchedProject?.id || null,
-      userType: userType || 'Home buyer',
-      fullName,
-      phone,
-      email: email || null,
-      status: 'Requested',
-      turnaroundHours: '24 hours',
-      createdAt: new Date().toISOString()
-    });
-  } catch {
-    return NextResponse.json(
-      { error: 'Invalid request body' },
-      { status: 400 }
-    );
+  let body;
+  try { body = await request.json(); } catch {
+    return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
   }
+  if (!body || typeof body.projectName !== 'string' || typeof body.fullName !== 'string' ||
+      typeof body.phone !== 'string' || body.consent !== true ||
+      !['Home buyer', 'Investor', 'NRI', 'Developer'].includes(body.userType)) {
+    return NextResponse.json({ error: 'Project, name, phone, user type and consent are required' }, { status: 400 });
+  }
+  const result = await submitReportRequest({
+    projectName: body.projectName, name: body.fullName, phone: body.phone,
+    userType: body.userType, consent: true,
+    email: typeof body.email === 'string' ? body.email : undefined,
+    captchaToken: typeof body.captchaToken === 'string' ? body.captchaToken : undefined,
+  });
+  return NextResponse.json(result.data || { error: result.error }, { status: result.status });
 }
-

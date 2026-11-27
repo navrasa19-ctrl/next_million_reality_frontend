@@ -96,23 +96,6 @@ export interface Project {
   }>;
 }
 
-export interface ReportRequest {
-  id: string;
-  referenceNumber: string;
-  projectName: string;
-  userType: 'Home buyer' | 'Investor' | 'NRI' | 'Advisor' | 'Developer';
-  fullName: string;
-  phone: string;
-  email?: string;
-  type: 'Lite' | 'Full';
-  status: 'Requested' | 'Verified' | 'In research' | 'In review' | 'Ready' | 'Delivered';
-  isFree: boolean;
-  turnaroundHours: string;
-  createdAt: string;
-  assignedAnalyst?: string;
-  downloadUrl?: string;
-}
-
 export interface MagazineIssue {
   id: string;
   issueNumber: string;
@@ -144,18 +127,6 @@ export interface FounderQA {
   answer: string;
   answeredDate: string;
   upvotes: number;
-}
-
-export interface DeveloperAuditEnquiry {
-  id: string;
-  company: string;
-  projectName: string;
-  contactName: string;
-  email: string;
-  phone: string;
-  goals: string;
-  createdAt: string;
-  status: 'Pending' | 'Contacted' | 'Closed';
 }
 
 export interface AuditLog {

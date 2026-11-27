@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import { useApp } from '@/lib/context/AppContext';
+import { Captcha } from '@/components/common/Captcha';
+import { submitReportRequest, verifyReportRequest } from '@/lib/api/services';
 import { PROJECTS } from '@/lib/data/projects';
 import { X } from 'lucide-react';
 import Link from 'next/link';
@@ -10,16 +12,14 @@ export const RequestReportModal: React.FC = () => {
   const { 
     isRequestModalOpen, 
     closeRequestModal, 
-    selectedProjectForReport, 
-    createReportRequest,
-    hasUsedFreeReport
+    selectedProjectForReport
   } = useApp();
 
   const [step, setStep] = useState<'form' | 'otp' | 'success'>('form');
 
   // Form states
   const [projectName, setProjectName] = useState('');
-  const [userType, setUserType] = useState<'Home buyer' | 'Investor' | 'NRI' | 'Advisor' | 'Developer'>('Home buyer');
+  const [userType, setUserType] = useState<'Home buyer' | 'Investor' | 'NRI' | 'Developer'>('Home buyer');
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('+91 ');
   const [email, setEmail] = useState('');
@@ -28,7 +28,10 @@ export const RequestReportModal: React.FC = () => {
   // OTP state
   const [otpCode, setOtpCode] = useState('');
   const [otpError, setOtpError] = useState('');
-  const [generatedOtp, setGeneratedOtp] = useState('8492');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [reference, setReference] = useState('');
+  const [captcha, setCaptcha] = useState('');
+  const [captchaVersion, setCaptchaVersion] = useState(0);
 
   // Result state
   const [submittedResult, setSubmittedResult] = useState<{
@@ -58,46 +61,44 @@ export const RequestReportModal: React.FC = () => {
 
   if (!isRequestModalOpen) return null;
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!consent) {
-      alert('Please agree to the contact consent to proceed.');
+    if (isSubmitting || !consent) return;
+    setIsSubmitting(true);
+    setOtpError('');
+    const result = await submitReportRequest({
+      projectName, userType, name: fullName, phone, email: email || undefined, consent, captchaToken: captcha,
+    });
+    setIsSubmitting(false);
+    setCaptcha(''); setCaptchaVersion(v => v + 1);
+    if (result.error || !result.data?.reference) {
+      setOtpError(result.error?.message || 'Could not send verification code. Please try again.');
       return;
     }
-    // Generate a test 4-digit OTP code for simulation
-    const randomOtp = Math.floor(1000 + Math.random() * 9000).toString();
-    setGeneratedOtp(randomOtp);
+    setReference(result.data.reference);
+    setOtpCode('');
     setStep('otp');
   };
 
-  const handleVerifyOtp = (e: React.FormEvent) => {
+  const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (otpCode.trim() !== generatedOtp && otpCode.trim() !== '8492') {
-      setOtpError(`Invalid code. Please enter the simulated verification code: ${generatedOtp}`);
+    if (isSubmitting || !/^\d{6}$/.test(otpCode)) return;
+    setIsSubmitting(true);
+    setOtpError('');
+    const result = await verifyReportRequest(reference, otpCode);
+    setIsSubmitting(false);
+    if (result.error || !result.data) {
+      setOtpError(result.error?.message || 'Verification failed. Please try again.');
       return;
     }
-
-    // Process report creation
-    const result = createReportRequest({
-      projectName: projectName || 'General Gurgaon Project Due Diligence',
-      userType,
-      fullName,
-      phone,
-      email: email || undefined
-    });
-
     setSubmittedResult({
-      referenceNumber: result.referenceNumber,
-      isFree: result.isFree,
-      projectName: projectName || 'General Project',
-      phone,
-      turnaroundHours: result.isFree ? '24 hours' : '48 hours'
+      referenceNumber: result.data.reference,
+      isFree: result.data.free,
+      projectName, phone,
+      turnaroundHours: result.data.expected_turnaround,
     });
-
     setStep('success');
   };
-
-  const isFreeEligibility = !hasUsedFreeReport(phone);
 
   return (
     <div
@@ -110,6 +111,7 @@ export const RequestReportModal: React.FC = () => {
         {/* Close Button */}
         <button
           onClick={closeRequestModal}
+          disabled={isSubmitting}
           className="iconbtn close"
           aria-label="Close"
         >
@@ -159,14 +161,13 @@ export const RequestReportModal: React.FC = () => {
                 <select
                   id="userType"
                   value={userType}
-                  onChange={(e) => setUserType(e.target.value as 'Home buyer' | 'Investor' | 'NRI' | 'Advisor' | 'Developer')}
+                  onChange={(e) => setUserType(e.target.value as 'Home buyer' | 'Investor' | 'NRI' | 'Developer')}
                   required
                 >
                   <option value="">Choose one</option>
                   <option value="Home buyer">Home buyer</option>
                   <option value="Investor">Investor</option>
                   <option value="NRI">NRI</option>
-                  <option value="Advisor">Advisor</option>
                   <option value="Developer">Developer</option>
                 </select>
               </div>
@@ -189,8 +190,8 @@ export const RequestReportModal: React.FC = () => {
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <label htmlFor="phone" style={{ margin: '14px 0 6px' }}>WhatsApp number (with country code)</label>
-                  <span style={{ fontSize: 11, color: isFreeEligibility ? '#6ee7b7' : 'var(--gold)', fontFamily: 'monospace' }}>
-                    {isFreeEligibility ? '✓ 1 Free Report Available' : 'Paid Tier (₹1,999)'}
+                  <span style={{ fontSize: 11, color: 'var(--gold)', fontFamily: 'monospace' }}>
+                    Eligibility confirmed after OTP
                   </span>
                 </div>
                 <input
@@ -232,16 +233,19 @@ export const RequestReportModal: React.FC = () => {
               </label>
 
               {/* Submit CTA */}
-              <button
+              <Captcha key={captchaVersion} onToken={setCaptcha} />
+                <button
                 type="submit"
+                  disabled={isSubmitting || (!!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !captcha)}
                 className="btn gold"
                 style={{ width: '100%', marginTop: 18 }}
               >
-                <span>Continue request</span>
+                {isSubmitting ? 'Sending code...' : 'Continue request'}
                 <span aria-hidden="true">→</span>
               </button>
 
-              <p className="notice" style={{ textAlign: 'center' }}>
+              {otpError && <p role="alert" style={{ color: "#f87171" }}>{otpError}</p>}
+                <p className="notice" style={{ textAlign: 'center' }}>
                 Anti-abuse verification active: Exactly 1 Free Report Lite per verified mobile number.
               </p>
             </form>
@@ -254,34 +258,21 @@ export const RequestReportModal: React.FC = () => {
             <div className="eyebrow" style={{ marginBottom: 4 }}>Security Verification</div>
             <h2>Verify Your WhatsApp</h2>
             <p style={{ color: 'var(--muted)', fontSize: 13, marginBottom: 18 }}>
-              We sent a 4-digit verification code to <strong style={{ color: 'var(--ink)', fontFamily: 'monospace' }}>{phone}</strong> to confirm your eligibility for a free report.
+              We sent a 6-digit verification code to <strong style={{ color: 'var(--ink)', fontFamily: 'monospace' }}>{phone}</strong> to confirm your eligibility for a free report.
             </p>
 
-            {/* Test Simulation Notice */}
-            <div style={{ padding: 12, border: '1px solid #10b98144', background: '#10b98115', borderRadius: 3, marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div>
-                <span style={{ fontSize: 12, color: '#6ee7b7' }}>Simulated verification code:</span>
-                <span style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: 16, color: '#a7f3d0', marginLeft: 8 }}>{generatedOtp}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setOtpCode(generatedOtp)}
-                className="btn outline"
-                style={{ padding: '4px 10px', fontSize: 11 }}
-              >
-                Auto-fill
-              </button>
-            </div>
-
             <form onSubmit={handleVerifyOtp} className="form">
-              <label htmlFor="otpCode" style={{ textAlign: 'center' }}>Enter 4-Digit Code</label>
+              <label htmlFor="otpCode" style={{ textAlign: 'center' }}>Enter 6-Digit Code</label>
               <input
                 id="otpCode"
                 type="text"
-                maxLength={4}
+                maxLength={6}
+                  pattern="[0-9]{6}"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
                 required
                 autoFocus
-                placeholder="____"
+                placeholder="______"
                 value={otpCode}
                 onChange={(e) => {
                   setOtpCode(e.target.value);
@@ -299,7 +290,8 @@ export const RequestReportModal: React.FC = () => {
               <div style={{ display: 'flex', gap: 10, marginTop: 20 }}>
                 <button
                   type="button"
-                  onClick={() => setStep('form')}
+                  disabled={isSubmitting}
+                    onClick={() => setStep('form')}
                   className="btn outline"
                   style={{ flex: 1 }}
                 >
@@ -307,10 +299,11 @@ export const RequestReportModal: React.FC = () => {
                 </button>
                 <button
                   type="submit"
+                  disabled={isSubmitting}
                   className="btn gold"
                   style={{ flex: 2 }}
                 >
-                  Verify &amp; Deliver Report →
+                  {isSubmitting ? 'Submitting...' : 'Submit report request'} →
                 </button>
               </div>
             </form>
@@ -321,7 +314,7 @@ export const RequestReportModal: React.FC = () => {
         {step === 'success' && submittedResult && (
           <div style={{ paddingTop: 8 }}>
             <div className="eyebrow" style={{ color: '#34d399', marginBottom: 4 }}>
-              {submittedResult.isFree ? 'Free Report Lite Confirmed' : 'Paid Report Queued'}
+              {submittedResult.isFree ? 'Free Report Lite Confirmed' : 'Payment Required'}
             </div>
             <h2>Request Recorded Successfully.</h2>
             <p style={{ color: 'var(--muted)', fontSize: 13, marginBottom: 18 }}>
@@ -348,8 +341,8 @@ export const RequestReportModal: React.FC = () => {
             </div>
 
             <div style={{ padding: 14, background: '#0a1610', border: '1px solid #14532d', borderRadius: 3, fontSize: 12, color: '#bbf7d0', marginBottom: 20 }}>
-              <strong style={{ display: 'block', color: '#86efac', marginBottom: 4 }}>Instant WhatsApp Dispatch:</strong>
-              &ldquo;Hello {fullName || 'there'}, your NextMillion Builder Report Card request for <strong>{submittedResult.projectName}</strong> has been received [Ref: {submittedResult.referenceNumber}]. We are auditing RERA filings, structural milestones, and escrow balances. You will receive your secure link within {submittedResult.turnaroundHours}.&rdquo;
+              <strong style={{ display: 'block', color: '#86efac', marginBottom: 4 }}>Request confirmation:</strong>
+              &ldquo;Hello {fullName || 'there'}, your NextMillion Builder Report Card request for <strong>{submittedResult.projectName}</strong> has been received [Ref: {submittedResult.referenceNumber}]. We are auditing RERA filings, structural milestones, and escrow balances. Expected turnaround: {submittedResult.turnaroundHours}.&rdquo;
             </div>
 
             <div style={{ display: 'flex', gap: 10 }}>

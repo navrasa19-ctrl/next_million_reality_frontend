@@ -45,8 +45,6 @@ export async function apiFetch<T>(
       },
     });
 
-    clearTimeout(timeoutId);
-
     const isJson = res.headers.get('content-type')?.includes('application/json');
     const data = isJson ? await res.json() : null;
 
@@ -65,7 +63,6 @@ export async function apiFetch<T>(
       data,
     };
   } catch (err: unknown) {
-    clearTimeout(timeoutId);
     const isAbort = err instanceof DOMException && err.name === 'AbortError';
     return {
       status: isAbort ? 408 : 500,
@@ -78,6 +75,8 @@ export async function apiFetch<T>(
           : 'Network connection error',
       },
     };
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 

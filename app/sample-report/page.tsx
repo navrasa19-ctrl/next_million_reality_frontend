@@ -8,7 +8,6 @@ import { DisclaimerNotice } from '@/components/common/DisclaimerNotice';
 import { BrandLogo } from '@/components/layout/BrandLogo';
 import {
   FileText,
-  Download,
   ShieldCheck,
   Lock,
   ArrowRight,
@@ -17,18 +16,6 @@ import {
 
 export default function SampleReportPage() {
   const [activeTier, setActiveTier] = useState<'lite' | 'full'>('full');
-  const [downloadEmail, setDownloadEmail] = useState('');
-  const [isDownloaded, setIsDownloaded] = useState(false);
-
-  const handleDownload = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsDownloaded(true);
-    // Simulate downloading PDF by creating a lightweight mock download
-    setTimeout(() => {
-      alert('Sample Builder Report Card PDF download simulated successfully!');
-    }, 400);
-  };
-
   const sampleLayers = {
     builder: 88,
     price: 82,
@@ -236,30 +223,14 @@ export default function SampleReportPage() {
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
             <div className="text-center sm:text-left space-y-1">
               <span className="font-serif font-bold text-base text-[var(--ink)] block">
-                Download This Complete Sample PDF
+                Sample PDF availability
               </span>
               <p className="text-xs text-[var(--muted)]">
-                Provide an email to receive the full unredacted sample Builder Report Card PDF.
+                The preview is available above. PDF downloads are not currently available.
               </p>
             </div>
 
-            <form onSubmit={handleDownload} className="flex w-full sm:w-auto items-center gap-2">
-              <input
-                type="email"
-                required
-                placeholder="your.email@example.com"
-                value={downloadEmail}
-                onChange={(e) => setDownloadEmail(e.target.value)}
-                className="p-2.5 rounded text-xs border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] focus:outline-none focus:border-[var(--bright)] w-full sm:w-60"
-              />
-              <button
-                type="submit"
-                className="gold-btn py-2.5 px-4 rounded text-xs font-semibold flex items-center gap-1.5 flex-none"
-              >
-                <Download className="w-4 h-4" />
-                <span>{isDownloaded ? 'Downloaded' : 'Download PDF'}</span>
-              </button>
-            </form>
+
           </div>
         </div>
       </div>

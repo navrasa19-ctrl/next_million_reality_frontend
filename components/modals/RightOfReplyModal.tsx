@@ -1,6 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import { apiFetch } from '@/lib/api/client';
+import { BUILDERS } from '@/lib/data/builders';
+import { Captcha } from '@/components/common/Captcha';
 import { useApp } from '@/lib/context/AppContext';
 import { X, CheckCircle2, ShieldAlert, Send } from 'lucide-react';
 
@@ -15,6 +18,11 @@ export const RightOfReplyModal: React.FC = () => {
   const [claimDetails, setClaimDetails] = useState('');
   const [evidenceUrl, setEvidenceUrl] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [captcha, setCaptcha] = useState('');
+  const [captchaVersion, setCaptchaVersion] = useState(0);
+  const [ticket, setTicket] = useState('');
 
   const [prevOpen, setPrevOpen] = useState(isRightOfReplyOpen);
   const [prevBuilder, setPrevBuilder] = useState(replyBuilderName);
@@ -26,13 +34,24 @@ export const RightOfReplyModal: React.FC = () => {
       setBuilderName(replyBuilderName);
     }
     setSubmitted(false);
+    setError('');
+    setCaptcha('');
   }
 
   if (!isRightOfReplyOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (busy) return;
+    const builder = BUILDERS.find(item => item.name.toLowerCase() === builderName.trim().toLowerCase());
+    if (!builder) { setError('Select a builder listed on the site.'); return; }
+    setBusy(true); setError('');
+    const result = await apiFetch<{ id: string }>(`/builders/${encodeURIComponent(builder.slug)}/corrections`, {
+      method: 'POST', body: JSON.stringify({ name: repName, role: designation, email: officialEmail, message: `${claimSection}: ${claimDetails}`, evidence_url: evidenceUrl || undefined, captcha_token: captcha || undefined }),
+    });
+    setBusy(false); setCaptcha(''); setCaptchaVersion(v => v + 1);
+    if (result.data?.id && !result.error) { setTicket(result.data.id); setSubmitted(true); }
+    else setError(result.error?.message || 'Unable to submit correction. Please try again.');
   };
 
   return (
@@ -45,6 +64,7 @@ export const RightOfReplyModal: React.FC = () => {
       <div className="relative w-full max-w-lg bg-[var(--card)] border border-[var(--line)] rounded-lg shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
         <button
           onClick={closeRightOfReply}
+          disabled={busy}
           className="absolute top-5 right-5 p-2 rounded-full text-[var(--muted)] hover:text-[var(--bright)] bg-[var(--soft)] hover:bg-[var(--line)] transition-colors"
           aria-label="Close modal"
         >
@@ -173,8 +193,11 @@ export const RightOfReplyModal: React.FC = () => {
                 <strong>Policy Reminder:</strong> Right of reply reviews are strictly evidentiary. Factual errors are corrected publicly without fees. Promotional opinions or subjective claims are not eligible for review.
               </div>
 
+              <Captcha key={captchaVersion} onToken={setCaptcha} />
+              {error && <p role="alert" className="text-rose-400">{error}</p>}
               <button
                 type="submit"
+                disabled={busy || (!!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !captcha)}
                 className="gold-btn w-full py-3 rounded text-xs font-semibold flex items-center justify-center gap-2 mt-4"
               >
                 <Send className="w-4 h-4" />
@@ -191,7 +214,7 @@ export const RightOfReplyModal: React.FC = () => {
               Right of Reply Submitted
             </h3>
             <p className="text-xs text-[var(--muted)] max-w-sm mx-auto leading-relaxed">
-              Your submission for <strong>{builderName}</strong> regarding <em>{claimSection}</em> has been assigned ticket <strong>#REP-2026-904</strong>. Our senior research editor will verify the submitted document and issue a response within 48 business hours.
+              Your submission for <strong>{builderName}</strong> regarding <em>{claimSection}</em> has been assigned ticket <strong>{ticket}</strong>. Our senior research editor will verify the submitted document and respond after review.
             </p>
             <button
               onClick={closeRightOfReply}

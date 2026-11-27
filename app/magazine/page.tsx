@@ -9,10 +9,23 @@ export default function MagazinePage() {
   const [email, setEmail] = useState('');
   const [isSubscribed, setIsSubscribed] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubscribed(true);
-    subscribeMagazine({ email }).catch(() => {});
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    setError('');
+    try {
+      const result = await subscribeMagazine({ email });
+      if (result.success) setIsSubscribed(true);
+      else setError(result.message);
+    } catch {
+      setError('Subscription failed. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -132,11 +145,13 @@ export default function MagazinePage() {
                   />
                   <button
                     type="submit"
+                      disabled={isSubmitting}
                     className="btn gold"
                     style={{ width: '100%', marginTop: 14 }}
                   >
                     Subscribe to Journal Dispatches →
                   </button>
+                  {error && <p role="alert">{error}</p>}
                   <p className="notice" style={{ textAlign: 'center', marginBottom: 0 }}>
                     Strict zero-spam policy. Unsubscribe anytime in one click.
                   </p>

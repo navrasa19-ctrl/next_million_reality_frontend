@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Playfair_Display, Work_Sans, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
+import "./fonts.css";
+import "./generated-tailwind.css";
 import { AppProvider } from "@/lib/context/AppContext";
 import { PricingPulse } from "@/components/layout/PricingPulse";
 import { Navbar } from "@/components/layout/Navbar";
@@ -9,24 +9,6 @@ import { Footer } from "@/components/layout/Footer";
 import { RequestReportModal } from "@/components/modals/RequestReportModal";
 import { ProjectQuickViewModal } from "@/components/modals/ProjectQuickViewModal";
 import { RightOfReplyModal } from "@/components/modals/RightOfReplyModal";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-const workSans = Work_Sans({
-  subsets: ["latin"],
-  variable: "--font-work-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "NextMillion Realty — Independent Real Estate Intelligence for Gurgaon",
@@ -59,7 +41,6 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${playfair.variable} ${workSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="antialiased min-h-screen flex flex-col bg-[#0A0B0E] text-[#F4F4F0] font-sans selection:bg-[#D9B878]/30 selection:text-[#F4F4F0]">
         <AppProvider>

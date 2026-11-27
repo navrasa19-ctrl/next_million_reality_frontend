@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useApp } from '@/lib/context/AppContext';
+import { apiFetch } from '@/lib/api/client';
+import { Captcha } from '@/components/common/Captcha';
 import { 
   Building2, 
   CheckCircle2, 
@@ -10,7 +11,6 @@ import {
 } from 'lucide-react';
 
 export default function DevelopersPage() {
-  const { submitDeveloperEnquiry } = useApp();
 
   const [company, setCompany] = useState('');
   const [projectName, setProjectName] = useState('');
@@ -20,17 +20,20 @@ export default function DevelopersPage() {
   const [goals, setGoals] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [captcha, setCaptcha] = useState('');
+  const [captchaVersion, setCaptchaVersion] = useState(0);
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    submitDeveloperEnquiry({
-      company,
-      projectName,
-      contactName,
-      email,
-      phone,
-      goals
+    if (busy) return;
+    setBusy(true); setError('');
+    const result = await apiFetch<{ submitted: boolean }>('/developers/audit-enquiries', {
+      method: 'POST', body: JSON.stringify({ company, project: projectName, contact_name: contactName, email, phone: phone || undefined, goals, captcha_token: captcha || undefined }),
     });
-    setSubmitted(true);
+    setBusy(false); setCaptcha(''); setCaptchaVersion(v => v + 1);
+    if (result.data?.submitted && !result.error) setSubmitted(true);
+    else setError(result.error?.message || 'Unable to submit enquiry. Please try again.');
   };
 
   return (
@@ -218,8 +221,11 @@ export default function DevelopersPage() {
                 />
               </div>
 
-              <button
+              <Captcha key={captchaVersion} onToken={setCaptcha} />
+                {error && <p role="alert" className="text-rose-400">{error}</p>}
+                <button
                 type="submit"
+                  disabled={busy || (!!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !captcha)}
                 className="gold-btn w-full py-3 rounded text-xs font-semibold flex items-center justify-center gap-2 mt-2"
               >
                 <Send className="w-4 h-4" />

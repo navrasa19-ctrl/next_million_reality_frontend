@@ -1,5 +1,8 @@
 "use client";
 
+import "../directory-design.css";
+import "./page.css";
+
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";

@@ -1,5 +1,8 @@
 "use client";
 
+import "../directory-design.css";
+import "./page.css";
+
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { MARKETS, QUARTERS, YEARS, type Market } from "@/lib/data/markets";

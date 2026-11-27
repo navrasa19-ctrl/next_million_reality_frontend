@@ -1,13 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '@/lib/context/AppContext';
 import { PROJECTS } from '@/lib/data/projects';
 import { 
   UserCircle, 
   FileText, 
-  Clock, 
-  Download, 
   ArrowUpRight, 
   Scale, 
   KeyRound,
@@ -15,12 +13,13 @@ import {
   Bell
 } from 'lucide-react';
 import Link from 'next/link';
+import { apiFetch } from '@/lib/api/client';
+import { Captcha } from '@/components/common/Captcha';
 
 export default function UserAccountDashboardPage() {
   const { 
     user, 
     setUser, 
-    reportRequests, 
     openRequestModal, 
     comparedProjectIds, 
     removeComparedProject 
@@ -28,18 +27,58 @@ export default function UserAccountDashboardPage() {
 
   const [activeTab, setActiveTab] = useState<'reports' | 'comparisons' | 'preferences'>('reports');
   
-  // Login simulation state
-  const [loginPhone, setLoginPhone] = useState('+91 98112 34567');
-  const [loginName, setLoginName] = useState('Aditya Sharma');
+  const [loginPhone, setLoginPhone] = useState('+91 ');
+  const [loginName, setLoginName] = useState('');
+  const [challenge, setChallenge] = useState('');
+  const [code, setCode] = useState('');
+  const [captcha, setCaptcha] = useState('');
+  const [captchaVersion, setCaptchaVersion] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [authError, setAuthError] = useState('');
 
-  const handleSimulateLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    setUser({ name: loginName, phone: loginPhone, email: 'aditya.sharma@example.com' });
+    if (busy) return;
+    setBusy(true); setAuthError('');
+    try {
+      if (!challenge) {
+        const result = await apiFetch<{ challenge_id: string }>('/auth/otp/request', {
+          method: 'POST', body: JSON.stringify({ phone: loginPhone.replace(/\s+/g, ''), name: loginName.trim() || undefined, channel: 'whatsapp', captcha_token: captcha || undefined }),
+        }, 30000);
+        if (!result.data?.challenge_id) throw new Error(result.error?.message || 'Could not send OTP.');
+        setChallenge(result.data.challenge_id);
+      } else {
+        const response = await fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'verify', phone: loginPhone.replace(/\s+/g, ''), challenge_id: challenge, code }) });
+        const result = await response.json();
+        if (!response.ok || !result.user) throw new Error(result.error?.message || 'Verification failed.');
+        setUser(result.user);
+        setChallenge(''); setCode('');
+      }
+    } catch (error) { setAuthError(error instanceof Error ? error.message : 'Sign-in failed.'); }
+    finally { setBusy(false); setCaptcha(''); setCaptchaVersion(v => v + 1); }
   };
 
-  const handleSignOut = () => {
-    setUser(null);
+  const handleSignOut = async () => {
+    try {
+      const response = await fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout' }) });
+      if (!response.ok) throw new Error('Sign out failed. Please retry.');
+      setReportRequests([]);
+      setUser(null);
+    } catch { setAuthError('Sign out failed. Please retry.'); }
   };
+
+  const [reportRequests, setReportRequests] = useState<Array<{ reference: string; type: string; status: string; free_flag: boolean; created_at: string; project_name: string }>>([]);
+  const [reportsError, setReportsError] = useState('');
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    fetch('/api/session?view=reports', { cache: 'no-store' }).then(async response => {
+      if (!response.ok) throw new Error('Unable to load report history.');
+      const result = await response.json();
+      if (active) { setReportRequests(result.items || []); setReportsError(''); }
+    }).catch(() => { if (active) setReportsError('Unable to load report history. Refresh to retry.'); });
+    return () => { active = false; };
+  }, [user]);
 
   const comparedProjects = PROJECTS.filter((p) => comparedProjectIds.includes(p.id));
 
@@ -79,7 +118,8 @@ export default function UserAccountDashboardPage() {
         ) : null}
       </div>
 
-      {/* Guest Login Simulation Box if not logged in */}
+      {authError && <p role="alert" className="text-rose-400">{authError}</p>}
+      {/* Guest login */}
       {!user && (
         <div className="card-panel p-6 sm:p-8 rounded-lg max-w-md mx-auto space-y-4 border border-[var(--bright)]/40 shadow-xl text-center">
           <KeyRound className="w-10 h-10 text-[var(--bright)] mx-auto" />
@@ -92,12 +132,13 @@ export default function UserAccountDashboardPage() {
             </p>
           </div>
 
-          <form onSubmit={handleSimulateLogin} className="space-y-3 text-xs text-left">
+          <form onSubmit={handleLogin} className="space-y-3 text-xs text-left">
             <div>
               <label className="block font-semibold text-[var(--ink)] mb-1">Your Name</label>
               <input
                 type="text"
                 required
+                disabled={!!challenge || busy}
                 value={loginName}
                 onChange={(e) => setLoginName(e.target.value)}
                 className="w-full p-2.5 rounded border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]"
@@ -108,16 +149,20 @@ export default function UserAccountDashboardPage() {
               <input
                 type="tel"
                 required
+                disabled={!!challenge || busy}
                 value={loginPhone}
                 onChange={(e) => setLoginPhone(e.target.value)}
                 className="w-full p-2.5 rounded border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)] font-mono"
               />
             </div>
+            {challenge ? <label>Six-digit WhatsApp code<input required pattern="[0-9]{6}" maxLength={6} inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e => setCode(e.target.value)} className="w-full p-2.5 border rounded" /></label> : <Captcha key={captchaVersion} onToken={setCaptcha} />}
+            {challenge && <button type="button" disabled={busy} onClick={() => { setChallenge(''); setCode(''); }}>Change number or request another code</button>}
             <button
+              disabled={busy || (!challenge && !!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !captcha)}
               type="submit"
               className="gold-btn w-full py-3 rounded text-xs font-semibold mt-2"
             >
-              Simulate Instant One-Time Sign In
+              {busy ? 'Please wait...' : challenge ? 'Verify code & sign in' : 'Send WhatsApp OTP'}
             </button>
           </form>
         </div>
@@ -167,97 +212,16 @@ export default function UserAccountDashboardPage() {
           {activeTab === 'reports' && (
             <div className="space-y-6">
               <div className="grid grid-cols-1 gap-6">
-                {reportRequests.map((req) => (
-                  <div
-                    key={req.id}
-                    className="card-panel p-6 sm:p-7 rounded-lg border border-[var(--line)] shadow-md space-y-4"
-                  >
-                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-[var(--line)]">
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-[var(--bright)]">
-                            {req.referenceNumber}
-                          </span>
-                          <span className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${
-                            req.isFree 
-                              ? 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10'
-                              : 'border-[var(--bright)] text-[var(--bright)] bg-[var(--bright)]/10'
-                          }`}>
-                            {req.type} Report ({req.isFree ? 'Free' : 'Paid'})
-                          </span>
-                        </div>
-                        <h3 className="font-serif text-2xl font-bold text-[var(--ink)] mt-1">
-                          {req.projectName}
-                        </h3>
-                        <span className="text-[11px] text-[var(--muted)]">
-                          Requested: {req.createdAt} · User Type: {req.userType}
-                        </span>
-                      </div>
-
-                      {/* Status Badge */}
-                      <div className="text-right">
-                        <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded text-xs font-semibold font-mono ${
-                          req.status === 'Ready' || req.status === 'Delivered'
-                            ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
-                            : 'bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-pulse'
-                        }`}>
-                          <Clock className="w-3.5 h-3.5" />
-                          <span>Status: {req.status}</span>
-                        </span>
-                        <span className="block text-[10px] text-[var(--muted)] mt-1">
-                          Assigned: {req.assignedAnalyst || 'Research Desk'}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Status Stepper Progression */}
-                    <div className="pt-2">
-                      <div className="flex justify-between items-center text-[10px] text-[var(--muted)] mb-2 font-mono">
-                        <span className="text-[var(--bright)] font-semibold">1. Requested</span>
-                        <span className="text-[var(--bright)] font-semibold">2. Phone Verified</span>
-                        <span className={req.status !== 'Requested' ? 'text-[var(--bright)] font-semibold' : ''}>3. In Research</span>
-                        <span className={req.status === 'Ready' || req.status === 'Delivered' ? 'text-emerald-400 font-bold' : ''}>4. Ready & Delivered</span>
-                      </div>
-                      <div className="w-full bg-[var(--soft)] h-2 rounded-full overflow-hidden border border-[var(--line)]">
-                        <div
-                          className="bg-gradient-to-r from-[#d9a94f] to-emerald-400 h-full rounded-full transition-all duration-700"
-                          style={{
-                            width:
-                              req.status === 'Delivered' || req.status === 'Ready'
-                                ? '100%'
-                                : req.status === 'In review'
-                                ? '75%'
-                                : req.status === 'In research'
-                                ? '50%'
-                                : '25%'
-                          }}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Deliverable Actions */}
-                    <div className="pt-2 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs">
-                      <span className="text-[11px] text-[var(--muted)]">
-                        Notification channel: WhatsApp <strong className="text-[var(--ink)] font-mono">{req.phone}</strong>
-                      </span>
-
-                      {req.status === 'Ready' || req.status === 'Delivered' ? (
-                        <div className="flex items-center gap-2 w-full sm:w-auto">
-                          <button
-                            onClick={() => alert(`Simulating secure expiring PDF download for ${req.projectName}...`)}
-                            className="gold-btn px-4 py-2 rounded text-xs font-semibold flex items-center gap-1.5 shadow-sm w-full sm:w-auto justify-center"
-                          >
-                            <Download className="w-3.5 h-3.5" />
-                            <span>Download Builder Report Card (PDF)</span>
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="text-amber-400 text-xs flex items-center gap-1.5 font-medium">
-                          <span>Analyst actively compiling RERA & deed evidence. Expected within {req.turnaroundHours}.</span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
+                {reportsError && <p role="alert">{reportsError}</p>}
+                {!reportsError && reportRequests.length === 0 && <p>No reports to display.</p>}
+                {reportRequests.map(req => (
+                  <article key={req.reference} className="card-panel p-6 rounded-lg border border-[var(--line)]">
+                    <span className="font-mono text-xs text-[var(--bright)]">{req.reference}</span>
+                    <h3 className="font-serif text-xl">{req.project_name}</h3>
+                    <p>{req.type} report · {req.free_flag ? 'Free' : 'Paid'}</p>
+                    <p>Status: {req.status.replaceAll('_', ' ')}</p>
+                    <p>Requested: {new Date(req.created_at).toLocaleDateString()}</p>
+                  </article>
                 ))}
               </div>
             </div>
@@ -332,8 +296,7 @@ export default function UserAccountDashboardPage() {
                 <button
                   onClick={() => {
                     if (confirm('Are you sure you want to delete your account and erase all request history?')) {
-                      setUser(null);
-                      alert('Your account data has been erased.');
+                      alert('Account deletion requires support until the account management integration is available.');
                     }
                   }}
                   className="px-4 py-2 rounded border border-rose-500/40 text-rose-400 hover:bg-rose-500/10 text-xs font-semibold transition-colors"

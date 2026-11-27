@@ -6,7 +6,8 @@ import Image from 'next/image';
 import { useApp } from '@/lib/context/AppContext';
 import { PROJECTS } from '@/lib/data/projects';
 import { Project } from '@/types';
-import { getProjects, submitReportRequest } from '@/lib/api/services';
+import { Captcha } from '@/components/common/Captcha';
+import { getProjects, submitReportRequest, verifyReportRequest } from '@/lib/api/services';
 import { 
   ShieldCheck, 
   CheckCircle2, 
@@ -19,14 +20,18 @@ export default function HomePage() {
 
   // Contact form state
   const [contactProject, setContactProject] = useState('Aranya Heights');
-  const [contactUserType, setContactUserType] = useState<'Home buyer' | 'Investor' | 'NRI' | 'Advisor' | 'Developer'>('Home buyer');
+  const [contactUserType, setContactUserType] = useState<'Home buyer' | 'Investor' | 'NRI' | 'Developer'>('Home buyer');
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [contactPhone, setContactPhone] = useState('');
-  const [contactConsent, setContactConsent] = useState(true);
+  const [contactConsent, setContactConsent] = useState(false);
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [contactLoading, setContactLoading] = useState(false);
   const [contactRef, setContactRef] = useState('');
+  const [contactCode, setContactCode] = useState('');
+  const [contactError, setContactError] = useState('');
+  const [captcha, setCaptcha] = useState('');
+  const [captchaVersion, setCaptchaVersion] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -59,31 +64,33 @@ export default function HomePage() {
       return;
     }
 
+    if (contactLoading || !contactConsent) return;
     setContactLoading(true);
+    setContactError('');
     try {
-      const res = await submitReportRequest({
-        projectName: contactProject,
-        userType: contactUserType,
-        name: contactName,
-        email: contactEmail,
-        phone: contactPhone,
-        consent: contactConsent,
-      });
-      setContactRef(res.referenceNumber);
-      setContactSubmitted(true);
-    } catch {
-      const fallbackRef = `NMR-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-      setContactRef(fallbackRef);
-      setContactSubmitted(true);
+      if (contactRef) {
+        const result = await verifyReportRequest(contactRef, contactCode);
+        if (!result.data || result.error) throw new Error(result.error?.message || 'Verification failed.');
+        setContactSubmitted(true);
+      } else {
+        const result = await submitReportRequest({
+          projectName: contactProject, userType: contactUserType, name: contactName,
+          email: contactEmail, phone: contactPhone, consent: contactConsent, captchaToken: captcha,
+        });
+        if (!result.data?.reference || result.error) throw new Error(result.error?.message || 'Could not send OTP.');
+        setContactRef(result.data.reference);
+      }
+    } catch (error) {
+      setContactError(error instanceof Error ? error.message : 'Request failed.');
     } finally {
-      setContactLoading(false);
+      setContactLoading(false); setCaptcha(''); setCaptchaVersion(v => v + 1);
     }
   };
 
   return (
     <main id="home">
       {/* =========================================================================
-          1. HERO SECTION (Matching hero-reference.png from specification)
+          1. HERO SECTION
           ========================================================================= */}
       <section className="wrap hero" style={{ minHeight: '82vh', display: 'grid', gridTemplateColumns: 'minmax(320px, 1.15fr) minmax(280px, 0.85fr)', alignItems: 'center', gap: '48px', padding: '64px 0 56px' }}>
         <div>
@@ -1029,7 +1036,7 @@ export default function HomePage() {
                   Report Request Received
                 </h3>
                 <p style={{ color: 'var(--muted)', fontSize: '14px', maxWidth: '480px', margin: '0 auto 16px' }}>
-                  Your inquiry for <strong>{contactProject}</strong> has been logged. Our research team will compile your free Report Lite.
+                  Your inquiry for <strong>{contactProject}</strong> has been logged. Your phone has been verified. Sign in to view your report status and payment eligibility.
                 </p>
                 <div style={{ display: 'inline-block', background: 'var(--card)', border: '1px solid var(--line)', padding: '8px 16px', borderRadius: '4px', fontSize: '12px', fontFamily: 'monospace', color: 'var(--gold)' }}>
                   Reference ID: {contactRef}
@@ -1039,6 +1046,7 @@ export default function HomePage() {
                     className="btn outline" 
                     onClick={() => {
                       setContactSubmitted(false);
+                      setContactRef(''); setContactCode('');
                       setContactName('');
                       setContactEmail('');
                       setContactPhone('');
@@ -1060,6 +1068,7 @@ export default function HomePage() {
                       type="text"
                       required
                       placeholder="e.g. Aranya Heights, The Camellias, etc."
+                      disabled={!!contactRef || contactLoading}
                       value={contactProject}
                       onChange={(e) => setContactProject(e.target.value)}
                       style={{
@@ -1080,6 +1089,7 @@ export default function HomePage() {
                       I am evaluating as
                     </label>
                     <select
+                      disabled={!!contactRef || contactLoading}
                       value={contactUserType}
                       onChange={(e) => setContactUserType(e.target.value as 'Home buyer' | 'Investor' | 'NRI')}
                       style={{
@@ -1109,6 +1119,7 @@ export default function HomePage() {
                       type="text"
                       required
                       placeholder="e.g. Vikram Malhotra"
+                      disabled={!!contactRef || contactLoading}
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
                       style={{
@@ -1132,6 +1143,7 @@ export default function HomePage() {
                       type="email"
                       required
                       placeholder="e.g. vikram@example.com"
+                      disabled={!!contactRef || contactLoading}
                       value={contactEmail}
                       onChange={(e) => setContactEmail(e.target.value)}
                       style={{
@@ -1156,7 +1168,8 @@ export default function HomePage() {
                     type="tel"
                     required
                     placeholder="+91 98765 43210"
-                    value={contactPhone}
+                    disabled={!!contactRef || contactLoading}
+                      value={contactPhone}
                     onChange={(e) => setContactPhone(e.target.value)}
                     style={{
                       width: '100%',
@@ -1175,6 +1188,7 @@ export default function HomePage() {
                   <input
                     type="checkbox"
                     id="contactConsent"
+                    disabled={!!contactRef || contactLoading}
                     checked={contactConsent}
                     onChange={(e) => setContactConsent(e.target.checked)}
                     style={{ marginTop: '3px' }}
@@ -1184,11 +1198,14 @@ export default function HomePage() {
                   </label>
                 </div>
 
+                {contactRef ? <label>Enter the six-digit WhatsApp verification code<input required pattern="[0-9]{6}" maxLength={6} inputMode="numeric" autoComplete="one-time-code" value={contactCode} onChange={e => setContactCode(e.target.value)} /></label> : <Captcha key={captchaVersion} onToken={setCaptcha} />}
+                {contactRef && <button type="button" disabled={contactLoading} onClick={() => { setContactRef(''); setContactCode(''); }}>Start another request</button>}
+                {contactError && <p role="alert" style={{color: '#f87171'}}>{contactError}</p>}
                 {/* Submit Button */}
                 <div style={{ marginTop: '10px' }}>
                   <button
                     type="submit"
-                    disabled={contactLoading}
+                    disabled={contactLoading || (!contactRef && !!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !captcha)}
                     className="btn gold"
                     style={{
                       width: '100%',
@@ -1199,7 +1216,7 @@ export default function HomePage() {
                       cursor: contactLoading ? 'not-allowed' : 'pointer'
                     }}
                   >
-                    <span>{contactLoading ? 'Compiling Request...' : 'Request Your Free Report Lite'}</span>
+                    <span>{contactLoading ? 'Please wait...' : contactRef ? 'Verify report request' : 'Send WhatsApp OTP'}</span>
                     <span aria-hidden="true">↗</span>
                   </button>
                 </div>
