@@ -342,7 +342,7 @@ function Profile({ market: m }: { market: Market }) {
             <Link className="btn" href={`/listings?market=${m.slug}`}>
               {m.list ? `See ${m.list} projects in Listings` : "See projects in Listings"}
             </Link>
-            <Link className="btn btn-gold" href="/request-report?type=corridor">
+            <Link className="btn btn-gold" href={`/?project=${encodeURIComponent(m.name + " corridor report")}#request`}>
               Request corridor report ↗
             </Link>
           </div>
@@ -406,7 +406,7 @@ function Profile({ market: m }: { market: Market }) {
               registered deals and a conservative-to-optimistic outlook.
             </p>
           </div>
-          <Link className="btn btn-gold" href="/request-report?type=corridor">
+          <Link className="btn btn-gold" href={`/?project=${encodeURIComponent(m.name + " corridor report")}#request`}>
             Request corridor report ↗
           </Link>
         </div>

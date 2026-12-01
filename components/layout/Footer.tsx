@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
               <Link href="/#score" className="text-[var(--muted)] hover:text-[var(--gold)] transition-colors">
                 NextMillion Score
               </Link>
-              <Link href="/#leaderboard" className="text-[#A1A5B0] hover:text-[#D9B878] transition-colors">
+              <Link href="/listings" className="text-[#A1A5B0] hover:text-[#D9B878] transition-colors">
                 Leaderboard
               </Link>
               <Link href="/#tools" className="text-[#A1A5B0] hover:text-[#D9B878] transition-colors">

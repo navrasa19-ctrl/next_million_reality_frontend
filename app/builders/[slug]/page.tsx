@@ -140,7 +140,7 @@ export default async function BuilderDetailPage({ params }: BuilderPageProps) {
               Six-Layer Due Diligence Audit
             </h2>
           </div>
-          <Link href="/score" className="text-xs text-[var(--bright)] underline">
+          <Link href="/#score" className="text-xs text-[var(--bright)] underline">
             Scoring Engine Methodology →
           </Link>
         </div>

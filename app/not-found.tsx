@@ -18,7 +18,7 @@ export default function NotFound() {
           <Link href="/listings" className="btn outline">
             Explore Listings
           </Link>
-          <Link href="/score" className="btn outline">
+          <Link href="/#score" className="btn outline">
             The NextMillion Score
           </Link>
         </div>

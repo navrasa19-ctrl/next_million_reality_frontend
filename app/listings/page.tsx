@@ -311,7 +311,7 @@ function activePills(f: Filters, change: (patch: Partial<Filters>) => void) {
 /* ---------- Project cards and rows ---------- */
 
 const projectHref = (p: Project) => `/listings/${p.slug}`;
-const reportHref = (p: Project) => `/request-report?project=${p.slug}`;
+const reportHref = (p: Project) => `/?project=${encodeURIComponent(p.name)}#request`;
 
 /** Decorative skyline, generated the same way on every render from a seed. */
 function skyline(seed: number) {
@@ -703,7 +703,7 @@ function DeveloperNotes({ onClose }: { onClose: () => void }) {
         <li>Commission terms live in a separate table. Scoring and ranking code never reads it; only the disclosure flag reaches this endpoint.</li>
         <li>Only research-desk approved records are returned. Past the freshness window, <code>status</code> becomes <code>stale</code>.</li>
         <li>Compare reuses the same objects; no extra endpoint is needed for up to three projects.</li>
-        <li>Card links go to <code>/listings/[slug]</code>. Request report pre-fills the project on <code>/request-report</code>.</li>
+        <li>Card links go to <code>/listings/[slug]</code>. Request report pre-fills the project on the homepage report form.</li>
       </ul>
     </Sheet>
   );
@@ -880,7 +880,7 @@ function Listings({ initialMarket }: { initialMarket: string | null }) {
                   </p>
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
                     <button className="btn" type="button" onClick={clearAll}>Clear all filters</button>
-                    <Link className="btn btn-gold" href="/request-report">Request a project ↗</Link>
+                    <Link className="btn btn-gold" href="/#request">Request a project ↗</Link>
                   </div>
                 </div>
               ) : (

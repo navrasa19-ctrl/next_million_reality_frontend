@@ -119,15 +119,6 @@ export interface MagazineIssue {
   };
 }
 
-export interface FounderQA {
-  id: string;
-  question: string;
-  askerName: string;
-  topic: 'Due Diligence' | 'Pricing & Valuation' | 'RERA & Litigation' | 'Exit Strategies' | 'Market Trends';
-  answer: string;
-  answeredDate: string;
-  upvotes: number;
-}
 
 export interface AuditLog {
   id: string;

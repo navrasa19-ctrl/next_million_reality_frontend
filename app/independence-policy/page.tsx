@@ -34,8 +34,8 @@ export default function IndependencePolicyPage() {
               >
                 Request a report →
               </button>
-              <Link className="btn outline" href="/methodology">
-                Read full methodology
+              <Link className="btn outline" href="/#score">
+                Explore scoring methodology
               </Link>
             </div>
           </div>

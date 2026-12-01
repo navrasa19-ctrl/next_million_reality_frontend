@@ -33,17 +33,14 @@ export const Navbar: React.FC = () => {
     setIsMobileMenuOpen(false);
   }
 
-  const onHome = pathname === '/';
-
   // EXACT original navigation fields as requested
   const navLinks = [
-    { label: 'About us', href: onHome ? '#about' : '/#about' },
-    { label: 'Intelligence', href: onHome ? '#score' : '/#score' },
+    { label: 'Intelligence', href: '/#score' },
     { label: 'Markets', href: '/markets' },
-    { label: 'Tools', href: onHome ? '#tools' : '/#tools' },
-    { label: 'Why Us?', href: onHome ? '#why-us' : '/#why-us' },
-    { label: 'Magazine', href: onHome ? '#magazine' : '/#magazine' },
-    { label: 'Contact us', href: onHome ? '#contact' : '/#contact' },
+    { label: 'Tools', href: '/#tools' },
+    { label: 'Why Us?', href: '/#why' },
+    { label: 'Magazine', href: '/#magazine' },
+    { label: 'Contact us', href: '/#request' },
   ];
 
   return (
@@ -81,10 +78,10 @@ export const Navbar: React.FC = () => {
           <Link
             href="/account"
             className="hidden sm:inline-flex items-center gap-1.5 text-xs text-[#A1A5B0] hover:text-[#D9B878] transition-colors p-2 rounded-full hover:bg-white/5"
-            title="User Dashboard & Reports"
+            title="Sign in"
           >
             <UserCircle className="w-4 h-4" />
-            <span className="hidden xl:inline font-mono text-[11px] tracking-wider uppercase">Account</span>
+            <span className="hidden xl:inline font-mono text-[11px] tracking-wider uppercase">Sign in</span>
           </Link>
 
           {/* Theme Toggle Button */}
@@ -106,7 +103,7 @@ export const Navbar: React.FC = () => {
             className="nav-cta-btn"
           >
             <span>Get free report</span>
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">Γåù</span>
           </button>
 
           {/* Mobile Menu Button - STRICTLY phone/mobile only */}
@@ -157,7 +154,7 @@ export const Navbar: React.FC = () => {
               className="text-xs text-[#A1A5B0] hover:text-[#D9B878] flex items-center gap-2 py-1"
             >
               <UserCircle className="w-4 h-4 text-[#D9B878]" />
-              <span>User Dashboard & Past Reports</span>
+              <span>Sign in</span>
             </Link>
           </div>
         </div>

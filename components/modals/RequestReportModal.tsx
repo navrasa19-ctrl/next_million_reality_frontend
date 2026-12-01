@@ -102,7 +102,7 @@ export const RequestReportModal: React.FC = () => {
 
   return (
     <div
-      className="modal open"
+      className="modal open report-demo"
       role="dialog"
       aria-modal="true"
       aria-labelledby="requestModalTitle"
@@ -158,18 +158,9 @@ export const RequestReportModal: React.FC = () => {
               {/* User Type */}
               <div>
                 <label htmlFor="userType">I am a...</label>
-                <select
-                  id="userType"
-                  value={userType}
-                  onChange={(e) => setUserType(e.target.value as 'Home buyer' | 'Investor' | 'NRI' | 'Developer')}
-                  required
-                >
-                  <option value="">Choose one</option>
-                  <option value="Home buyer">Home buyer</option>
-                  <option value="Investor">Investor</option>
-                  <option value="NRI">NRI</option>
-                  <option value="Developer">Developer</option>
-                </select>
+                <div className="types" role="radiogroup" aria-label="I am a">
+  {(['Home buyer','Investor','NRI','Developer'] as const).map(type => <React.Fragment key={type}><input type="radio" id={`report-type-${type.replace(' ','-')}`} name="report-user-type" checked={userType===type} onChange={()=>setUserType(type)} /><label htmlFor={`report-type-${type.replace(' ','-')}`}>{type}</label></React.Fragment>)}
+</div>
               </div>
 
               {/* Full Name */}
@@ -240,7 +231,7 @@ export const RequestReportModal: React.FC = () => {
                 className="btn gold"
                 style={{ width: '100%', marginTop: 18 }}
               >
-                {isSubmitting ? 'Sending code...' : 'Continue request'}
+                {isSubmitting ? 'Sending code...' : 'Request my free Report Lite'}
                 <span aria-hidden="true">→</span>
               </button>
 

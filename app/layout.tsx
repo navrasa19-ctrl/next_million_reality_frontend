@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import "./fonts.css";
 import "./generated-tailwind.css";
+import "./report-modal.css";
+import "./home-original.css";
 import { AppProvider } from "@/lib/context/AppContext";
-import { PricingPulse } from "@/components/layout/PricingPulse";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { SiteHeader, SiteFooter } from "@/components/layout/SiteChrome";
+
+
 import { RequestReportModal } from "@/components/modals/RequestReportModal";
 import { ProjectQuickViewModal } from "@/components/modals/ProjectQuickViewModal";
 import { RightOfReplyModal } from "@/components/modals/RightOfReplyModal";
@@ -40,16 +42,17 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <body className="antialiased min-h-screen flex flex-col bg-[#0A0B0E] text-[#F4F4F0] font-sans selection:bg-[#D9B878]/30 selection:text-[#F4F4F0]">
         <AppProvider>
           {/* Top Sourced Pricing Pulse */}
-          <PricingPulse />
+
 
           {/* Sticky Header with Navigation wrapped in Suspense for usePathname */}
           <Suspense fallback={<div className="h-[74px] border-b border-[var(--line)]" />}>
-            <Navbar />
+            <SiteHeader />
           </Suspense>
 
           {/* Main Page Content */}
@@ -60,7 +63,7 @@ export default function RootLayout({
           </Suspense>
 
           {/* Global Footer */}
-          <Footer />
+          <Suspense fallback={null}><SiteFooter /></Suspense>
 
           {/* Global Modals */}
           <RequestReportModal />

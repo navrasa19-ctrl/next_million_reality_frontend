@@ -92,7 +92,7 @@ export default async function MagazineIssuePage({ params }: MagazinePageProps) {
             ))}
           </ul>
           <div style={{ marginTop: 24, display: 'flex', gap: 12 }}>
-            <Link href="/request-report" className="btn gold">
+            <Link href="/#request" className="btn gold">
               Request Full Builder Report Card →
             </Link>
             <Link href="/magazine" className="btn outline">

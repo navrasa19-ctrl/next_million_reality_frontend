@@ -2,8 +2,7 @@ import { apiFetch } from './client';
 import { PROJECTS } from '@/lib/data/projects';
 import { BUILDERS } from '@/lib/data/builders';
 import { MICRO_MARKETS } from '@/lib/data/markets';
-import { FOUNDER_QA } from '@/lib/data/founder-qa';
-import { Project, Builder, FounderQA } from '@/types';
+import { Project, Builder } from '@/types';
 
 // ==========================================
 // 2. Pricing Pulse Ticker
@@ -48,17 +47,6 @@ export async function getBuilders(): Promise<Builder[]> {
     return res.data.items;
   }
   return BUILDERS;
-}
-
-// ==========================================
-// 7. Founder Q&A
-// ==========================================
-export async function getFounderQA(): Promise<FounderQA[]> {
-  const res = await apiFetch<{ items?: FounderQA[] }>('/ask-the-founder');
-  if (res.data?.items && Array.isArray(res.data.items) && res.data.items.length > 0) {
-    return res.data.items;
-  }
-  return FOUNDER_QA;
 }
 
 // ==========================================

@@ -1,0 +1,24 @@
+.report-demo {
+ --bg:#080705;--surface:#100d08;--raise:#17120b;--line:rgba(224,178,90,.17);--line-strong:rgba(224,178,90,.38);--fg:#f4ead2;--muted:#ad9e7c;--dim:#7d7159;--gold:#e0b25a;--gold-hi:#fbe7a6;--good:#86c99d;--warn:#e8a062;--bad:#e07a62;
+ --metal-text:linear-gradient(135deg,#fdeeb6,#e7bd67 38%,#b98428 70%,#f2d488);--metal-btn:linear-gradient(135deg,#fdeeb6,#e7bd67 38%,#c08d2e 70%,#f2d488);--rc-bg:linear-gradient(160deg,#20190e,#0c0a07);--shadow:0 40px 80px -30px #000;
+ --display:"Bodoni Moda",Didot,Georgia,serif;--body:"Manrope",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace;--ink:var(--fg);--bright:var(--gold-hi);--card:var(--raise);--soft:var(--surface);--gg:var(--metal-text);--font-fraunces:var(--display);--font-playfair:var(--display);--font-work-sans:var(--body);--font-jetbrains-mono:var(--mono);
+ color:var(--fg);font:16px/1.6 var(--body);background:var(--bg);
+}
+[data-theme="light"] :is(.report-demo){--bg:#f7f2e7;--surface:#efe7d4;--raise:#fffbf2;--line:rgba(122,84,16,.16);--line-strong:rgba(122,84,16,.34);--fg:#1a140a;--muted:#655537;--dim:#8a7a5a;--gold:#94661a;--gold-hi:#7a5410;--metal-text:linear-gradient(135deg,#b07d22,#7a5410 50%,#a4741c);--rc-bg:linear-gradient(160deg,#fffcf4,#f4ecda);--shadow:0 40px 80px -40px #5a3c0a66}
+
+.report-demo h2{font-family:var(--display);font-weight:500;line-height:1.05;letter-spacing:-.01em;color:var(--fg)}
+.report-demo .eyebrow{font:500 11px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.report-demo .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line-strong);background:transparent;padding:13px 22px;font:600 14px var(--body);border-radius:999px;color:var(--fg);white-space:normal;height:auto;min-height:42px}
+.report-demo .btn.gold{background:linear-gradient(135deg,#fdeeb6,#e7bd67 38%,#c08d2e 70%,#f2d488);color:#1b1204;border-color:transparent;border-radius:999px;box-shadow:0 8px 30px -12px #e0b25ab3}
+.report-demo input:not([type=checkbox]):not([type=radio]),.report-demo select{background:var(--bg)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:13px 14px!important;width:100%;font:400 15px var(--body)!important;color:var(--fg)!important}
+.report-demo.modal{background:#0009}
+.report-demo .modalbox,.report-demo .form-card{background:var(--raise);color:var(--fg);border:1px solid var(--line-strong);border-radius:24px;padding:32px}
+.report-demo .modalbox h2{font-size:36px;color:var(--fg)}
+.report-demo .form label:not(:has(input[type=checkbox])){font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.report-demo .form{gap:18px}
+.report-demo .form .types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.report-demo .form .types input{position:absolute;opacity:0;pointer-events:none}
+.report-demo .form .types label{display:block;text-align:center;padding:11px 6px;border:1px solid var(--line);border-radius:12px;font:500 13px var(--body);letter-spacing:0;text-transform:none;cursor:pointer}
+.report-demo .form .types input:checked+label{border-color:var(--gold);color:var(--gold-hi);background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.report-demo .form .types input:focus-visible+label{outline:2px solid var(--gold)}
+@media(max-width:600px){.report-demo .modalbox{padding:20px}.report-demo .form .types{grid-template-columns:repeat(2,minmax(0,1fr))}}

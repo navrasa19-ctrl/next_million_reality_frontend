@@ -155,7 +155,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               Six-Layer Due Diligence Audit
             </h2>
           </div>
-          <Link href="/score" className="text-xs text-[var(--bright)] underline hover:opacity-80">
+          <Link href="/#score" className="text-xs text-[var(--bright)] underline hover:opacity-80">
             How Each Layer is Weighted →
           </Link>
         </div>

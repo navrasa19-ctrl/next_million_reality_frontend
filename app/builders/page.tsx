@@ -55,10 +55,10 @@ export default function BuildersDirectoryPage() {
         </div>
 
         <Link
-          href="/leaderboard"
+          href="/listings"
           className="gold-btn px-4 py-2.5 rounded text-xs font-semibold flex items-center gap-1.5 shadow-sm"
         >
-          <span>View Public Leaderboard</span>
+          <span>Explore ranked listings</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
