@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { Suspense } from 'react';
+import Loading from '@/app/loading';
 import { notFound } from 'next/navigation';
 import { PROJECTS } from '@/lib/data/projects';
 import { BUILDERS } from '@/lib/data/builders';
@@ -26,7 +27,15 @@ export function generateStaticParams() {
   return slugs;
 }
 
-export default async function ProjectDetailPage({ params }: ProjectPageProps) {
+export default function ProjectDetailPage({ params }: ProjectPageProps) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <ProjectDetail params={params} />
+    </Suspense>
+  );
+}
+
+async function ProjectDetail({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = PROJECTS.find((p) => p.slug === slug || (slug === 'the-terraces-sector-54' && p.slug === 'the-terraces'));
 
@@ -119,7 +128,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </div>
             </div>
 
-            <ProjectDetailClient projectName={project.name} projectId={project.id} />
+            <ProjectDetailClient projectId={project.id} />
           </div>
         </div>
       </div>

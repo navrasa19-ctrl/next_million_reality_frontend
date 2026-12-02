@@ -6,12 +6,6 @@ interface AppContextType {
   theme: 'dark' | 'light';
   toggleTheme: () => void;
 
-  // Request Report Modal
-  isRequestModalOpen: boolean;
-  selectedProjectForReport: string | null;
-  openRequestModal: (projectName?: string) => void;
-  closeRequestModal: () => void;
-
   // Project Quick View Modal
   quickViewProjectId: string | null;
   openQuickView: (projectId: string) => void;
@@ -41,8 +35,6 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   // Modals
-  const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
-  const [selectedProjectForReport, setSelectedProjectForReport] = useState<string | null>(null);
 
   const [quickViewProjectId, setQuickViewProjectId] = useState<string | null>(null);
 
@@ -94,20 +86,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  const openRequestModal = (projectName?: string) => {
-    if (projectName) {
-      setSelectedProjectForReport(projectName);
-    } else {
-      setSelectedProjectForReport(null);
-    }
-    setIsRequestModalOpen(true);
-  };
-
-  const closeRequestModal = () => {
-    setIsRequestModalOpen(false);
-    setSelectedProjectForReport(null);
-  };
-
   const openQuickView = (projectId: string) => {
     setQuickViewProjectId(projectId);
   };
@@ -152,10 +130,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       value={{
         theme,
         toggleTheme,
-        isRequestModalOpen,
-        selectedProjectForReport,
-        openRequestModal,
-        closeRequestModal,
         quickViewProjectId,
         openQuickView,
         closeQuickView,

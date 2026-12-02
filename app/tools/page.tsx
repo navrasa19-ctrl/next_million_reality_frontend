@@ -2,11 +2,10 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { useApp } from '@/lib/context/AppContext';
 import { PROJECTS } from '@/lib/data/projects';
 
 export default function ToolsHubPage() {
-  const { openRequestModal } = useApp();
+
 
   // Appreciation Calculator State
   const [amount, setAmount] = useState<number>(25000000);
@@ -136,14 +135,13 @@ export default function ToolsHubPage() {
                 <span style={{ fontSize: 11, color: 'var(--muted)' }}>
                   Need a certified valuation report for this capital outlay?
                 </span>
-                <button
-                  type="button"
-                  onClick={() => openRequestModal()}
+                <Link
+                  href="/#request"
                   className="btn gold"
                   style={{ padding: '8px 14px', fontSize: 12 }}
                 >
                   Request dossier ↗
-                </button>
+                </Link>
               </div>
             </div>
           </div>

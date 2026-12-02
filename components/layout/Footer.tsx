@@ -6,7 +6,7 @@ import { BrandLogo } from './BrandLogo';
 import { useApp } from '@/lib/context/AppContext';
 
 export const Footer: React.FC = () => {
-  const { openRightOfReply, openRequestModal } = useApp();
+  const { openRightOfReply } = useApp();
 
   return (
     <footer className="footer bg-[#07080A] border-t border-white/5 py-14 sm:py-16 text-[#F4F4F0]">
@@ -60,13 +60,12 @@ export const Footer: React.FC = () => {
               <Link href="/sample-report" className="text-[#A1A5B0] hover:text-[#D9B878] transition-colors">
                 Sample report
               </Link>
-              <button
-                type="button"
-                onClick={() => openRequestModal()}
+              <Link
+                href="/#request"
                 className="text-left text-[#A1A5B0] hover:text-[#D9B878] transition-colors cursor-pointer p-0 bg-transparent border-none font-inherit"
               >
                 Request a report
-              </button>
+              </Link>
               <button
                 type="button"
                 onClick={() => openRightOfReply()}

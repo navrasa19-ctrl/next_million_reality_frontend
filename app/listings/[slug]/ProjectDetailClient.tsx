@@ -1,28 +1,28 @@
 'use client';
 
+import Link from 'next/link';
 import React from 'react';
 import { useApp } from '@/lib/context/AppContext';
 import { ArrowUpRight, Scale } from 'lucide-react';
 
 interface ProjectDetailClientProps {
-  projectName: string;
   projectId: string;
 }
 
-export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({ projectName, projectId }) => {
-  const { openRequestModal, toggleCompareProject, comparedProjectIds } = useApp();
+export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({ projectId }) => {
+  const { toggleCompareProject, comparedProjectIds } = useApp();
 
   const isCompared = comparedProjectIds.includes(projectId);
 
   return (
     <div className="space-y-2 pt-2">
-      <button
-        onClick={() => openRequestModal(projectName)}
+      <Link
+        href="/#request"
         className="gold-btn w-full py-3 rounded text-xs font-semibold flex items-center justify-center gap-1.5 shadow-md"
       >
         <span>Request Builder Report Card</span>
         <ArrowUpRight className="w-4 h-4" />
-      </button>
+      </Link>
 
       <button
         onClick={() => toggleCompareProject(projectId)}

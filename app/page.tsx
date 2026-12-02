@@ -1,12 +1,9 @@
 'use client';
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ReportLayers, ScoreExplorer, MarketCards, ListingCards, Calculator, MagazineForm, ReportForm, Skyline } from '@/components/home/DemoWidgets';
-import { DemoHeader } from '@/components/layout/DemoHeader';
 
 export default function HomePage(){return <div className="nm-demo">
-<DemoHeader home />
 <main id="top">
 <div className="hero">
   <Skyline />
@@ -16,7 +13,7 @@ export default function HomePage(){return <div className="nm-demo">
       <h1>Know before<br/>you <em className="metal">buy.</em></h1>
       <p className="lead">Every project and every developer is checked on six layers before we share a word. Builder track record, RERA filings, fair price and realistic returns, written for the buyer and never for the seller.</p>
       <div className="cta-row">
-        <a className="btn btn-gold" href="#request">Get your free Report Lite <span className="arr">↗</span></a>
+        <a className="btn btn-gold" href="/#request">Get your free Report Lite <span className="arr">↗</span></a>
         <a className="btn" href="#score">How we score projects</a>
       </div>
       <div className="trust">
@@ -149,13 +146,13 @@ export default function HomePage(){return <div className="nm-demo">
     <div className="tiers">
       <article className="tier"><span className="eyebrow">Free · first report</span><h3>Report Lite</h3><p>A fast first read on any Gurgaon project.</p>
         <ul><li>RERA registration snapshot</li><li>Builder grade</li><li>Price benchmark</li><li>A short, honest take</li></ul>
-        <a className="btn" href="#request">Request Report Lite</a></article>
+        <a className="btn" href="/#request">Request Report Lite</a></article>
       <article className="tier feat"><span className="eyebrow">Small fee</span><h3>Builder Report Card</h3><p>The full six-layer analysis, delivered on WhatsApp with a PDF.</p>
         <ul><li>Complete NextMillion Score breakdown</li><li>Projected appreciation range with assumptions</li><li>Risk flags and what to verify</li><li>Every fact with source and date</li></ul>
-        <a className="btn btn-gold" href="#request">Unlock the full report <span className="arr">↗</span></a></article>
+        <a className="btn btn-gold" href="/#request">Unlock the full report <span className="arr">↗</span></a></article>
       <article className="tier"><span className="eyebrow">By consultation</span><h3>NRI &amp; portfolio advisory</h3><p>A private session to stress-test your plans across corridors and holding periods.</p>
         <ul><li>Corridor allocation review</li><li>Holding and exit scenarios</li><li>Commercial terms disclosed upfront</li></ul>
-        <a className="btn" href="#request">Ask about advisory</a></article>
+        <a className="btn" href="/#request">Ask about advisory</a></article>
     </div>
   </div>
 </section>
@@ -232,21 +229,5 @@ export default function HomePage(){return <div className="nm-demo">
   </div>
 </section>
 </main>
-
-<footer>
-  <div className="wrap">
-    <div className="foot">
-      <div><Image className="logo-img" src="/images/nextmillion-logo-transparent.png" alt="NextMillion Realty" width={220} height={167} /><p style={{"font":"italic 18px var(--display)","color":"var(--muted)","marginTop":"14px"}}>We look beyond the sales pitch.</p><p className="demo">Gurgaon, Haryana, India</p></div>
-      <div><h4>Explore</h4><Link href="/listings">Listings</Link><Link href="/markets">Markets</Link><a href="#score">NextMillion Score</a><a href="#tools">Tools</a></div>
-      <div><h4>Research</h4><a href="#reports">Builder Report Card</a><a href="#magazine">Magazine</a><Link href="/account">My reports</Link></div>
-      <div><h4>Trust</h4><a href="#independence">Independence policy</a><Link href="/#score">Methodology</Link><Link href="/developers">Corrections and right of reply</Link><a href="#request">Contact</a></div>
-    </div>
-    <div className="legal">
-      <p>All appreciation figures are projections based on stated assumptions. They are estimates, not guarantees, and not investment advice. Verify every detail independently before investing.</p>
-      <span>© 2026 NextMillion Realty</span>
-    </div>
-  </div>
-</footer>
-
 
 </div>}

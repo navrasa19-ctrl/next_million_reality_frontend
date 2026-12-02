@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import "./fonts.css";
 import "./generated-tailwind.css";
-import "./report-modal.css";
 import "./home-original.css";
 import { AppProvider } from "@/lib/context/AppContext";
 import { SiteHeader, SiteFooter } from "@/components/layout/SiteChrome";
 
 
-import { RequestReportModal } from "@/components/modals/RequestReportModal";
 import { ProjectQuickViewModal } from "@/components/modals/ProjectQuickViewModal";
 import { RightOfReplyModal } from "@/components/modals/RightOfReplyModal";
 
@@ -47,13 +45,7 @@ export default function RootLayout({
     >
       <body className="antialiased min-h-screen flex flex-col bg-[#0A0B0E] text-[#F4F4F0] font-sans selection:bg-[#D9B878]/30 selection:text-[#F4F4F0]">
         <AppProvider>
-          {/* Top Sourced Pricing Pulse */}
-
-
-          {/* Sticky Header with Navigation wrapped in Suspense for usePathname */}
-          <Suspense fallback={<div className="h-[74px] border-b border-[var(--line)]" />}>
-            <SiteHeader />
-          </Suspense>
+          <SiteHeader />
 
           {/* Main Page Content */}
           <Suspense fallback={<div className="min-h-[50vh]" />}>
@@ -62,11 +54,9 @@ export default function RootLayout({
             </div>
           </Suspense>
 
-          {/* Global Footer */}
-          <Suspense fallback={null}><SiteFooter /></Suspense>
+          <SiteFooter />
 
           {/* Global Modals */}
-          <RequestReportModal />
           <ProjectQuickViewModal />
           <RightOfReplyModal />
         </AppProvider>

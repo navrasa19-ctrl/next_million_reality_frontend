@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useApp } from '@/lib/context/AppContext';
 
 export default function IndependencePolicyPage() {
-  const { openRequestModal, openRightOfReply } = useApp();
+  const { openRightOfReply } = useApp();
 
   return (
     <div className="section alt" id="independence">
@@ -28,12 +28,12 @@ export default function IndependencePolicyPage() {
               We do not accept brokerage fees, developer advertising, sponsored listings or placement fees. Our single obligation is to the buyer seeking verifiable truth before capital deployment.
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <button
+              <Link
                 className="btn gold"
-                onClick={() => openRequestModal()}
+                href="/#request"
               >
                 Request a report →
-              </button>
+              </Link>
               <Link className="btn outline" href="/#score">
                 Explore scoring methodology
               </Link>

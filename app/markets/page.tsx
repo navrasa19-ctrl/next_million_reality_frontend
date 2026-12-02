@@ -342,7 +342,7 @@ function Profile({ market: m }: { market: Market }) {
             <Link className="btn" href={`/listings?market=${m.slug}`}>
               {m.list ? `See ${m.list} projects in Listings` : "See projects in Listings"}
             </Link>
-            <Link className="btn btn-gold" href={`/?project=${encodeURIComponent(m.name + " corridor report")}#request`}>
+            <Link className="btn btn-gold" href="/#request">
               Request corridor report ↗
             </Link>
           </div>
@@ -406,7 +406,7 @@ function Profile({ market: m }: { market: Market }) {
               registered deals and a conservative-to-optimistic outlook.
             </p>
           </div>
-          <Link className="btn btn-gold" href={`/?project=${encodeURIComponent(m.name + " corridor report")}#request`}>
+          <Link className="btn btn-gold" href="/#request">
             Request corridor report ↗
           </Link>
         </div>
@@ -609,84 +609,6 @@ function Compare(props: SelectProps) {
   );
 }
 
-/* ---------- Developer notes (remove before going live) ---------- */
-
-const SAMPLE_RESPONSE = `{ "slug": "dwarka-expressway",
-  "name": "Dwarka Expressway",
-  "sectors": "Sectors 99–115, 36A, 37D",
-  "corridorType": "High-growth corridor",
-  "map": { "x": 270, "y": 190 },
-  "avgPricePerSqft": 14200, "change1y": 15.1, "cagr3y": 14.5,
-  "rentalYield": 3.1, "inventoryMonths": 22,
-  "launches12m": 24, "absorptionPct": 68,
-  "history": [{ "year": 2021, "value": 7200 }, …],
-  "supply": [{ "quarter": "Q3 2025", "launched": 3100, "sold": 2400 }, …],
-  "infra": [{ "year": 2024, "label": "…", "status": "done" | "ongoing" | "planned", "source": "…" }],
-  "watch": { "positives": ["…"], "risks": ["…"] },
-  "listingsCount": 13,
-  "asOf": "2026-11-20", "status": "verified" | "pending" | "stale",
-  "sources": ["src_registry", "src_hrera"] }`;
-
-function DeveloperNotes() {
-  const [open, setOpen] = useState(false);
-  const closeRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const previousFocus = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-    const onKey = (e: globalThis.KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previousOverflow;
-      previousFocus?.focus();
-    };
-  }, [open]);
-
-  return (
-    <>
-      {open && (
-        <div className="sheet" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
-          <div className="spanel dev" role="dialog" aria-modal="true" aria-labelledby="devTitle">
-            <div className="spanel-top">
-              <span className="eyebrow">For the development team</span>
-              <button ref={closeRef} className="icon-btn" type="button" onClick={() => setOpen(false)} aria-label="Close">
-                <svg viewBox="0 0 18 18">
-                  <path d="M4 4l10 10M14 4 4 14" />
-                </svg>
-              </button>
-            </div>
-            <h2 id="devTitle">/markets backend notes</h2>
-            <h3>Endpoints</h3>
-            <ul>
-              <li><code>GET /api/markets</code> returns every corridor for the map, KPIs and comparison table.</li>
-              <li><code>GET /api/markets/:slug</code> returns the full profile: history, quarterly supply, infrastructure and watch-list.</li>
-              <li>The selected corridor lives in the URL (<code>/markets#dwarka-expressway</code>) so profiles are shareable and indexable. This demo uses <code>#slug</code>.</li>
-            </ul>
-            <pre>{SAMPLE_RESPONSE}</pre>
-            <h3>Rules</h3>
-            <ul>
-              <li>Only research-desk approved figures are returned. Each field group keeps its own source and as-of date.</li>
-              <li>Infrastructure milestones need an official source (notification, tender or authority release) before publishing.</li>
-              <li><code>listingsCount</code> comes from the listings table so the “See projects” button stays accurate.</li>
-              <li>Map positions are schematic coordinates stored per corridor, not GPS points.</li>
-            </ul>
-          </div>
-        </div>
-      )}
-      <button className="dev-fab" type="button" onClick={() => setOpen(true)}>
-        <svg viewBox="0 0 16 16">
-          <path d="M5 4 1 8l4 4M11 4l4 4-4 4" />
-        </svg>
-        Developer notes
-      </button>
-    </>
-  );
-}
-
 const STEPS = [
   ["Fetched from approved sources", "RERA filings, registered conveyance deeds, official infrastructure notices and developer disclosures."],
   ["Checked by our research desk", "An analyst verifies each figure and a second reviewer approves it before it is published."],
@@ -774,7 +696,6 @@ export default function MarketsPage() {
         </section>
       </main>
 
-      <DeveloperNotes />
     </div>
   );
 }

@@ -421,7 +421,10 @@ html[data-theme="light"] .nm-demo{
 .nm-demo{overflow:clip;min-height:100vh}.nm-demo .wrap{width:100%}.nm-demo .hero{display:block;padding:0;min-height:0}.nm-demo .nav{justify-content:initial}.nm-demo .btn{height:auto;min-height:0;text-transform:none;letter-spacing:normal}.nm-demo .btn.btn-gold{color:#1b1204}.nm-demo .grid{display:initial}.nm-demo .hero h1{font-weight:500;color:var(--fg)}.nm-demo .hero h1 em{background:var(--metal-text);background-clip:text;color:transparent}.nm-demo .lead{margin:0}.nm-demo .nav .brand{flex-shrink:0}.nm-demo ul{list-style:none}.nm-demo .menu{display:none}@media(max-width:1020px){.nm-demo .menu{display:inline-grid}}.nm-demo #contact,.nm-demo #why-us{display:block;position:relative;top:-90px}.nm-demo [id]{scroll-margin-top:85px}.nm-demo .card-rc{min-width:0}.nm-demo .form-card input[type=checkbox]{width:auto}.nm-demo .form-card .err{margin-block:8px}.nm-demo .mk svg{height:60px}.nm-demo .logo-img{object-fit:contain}.nm-demo .pulse-track{display:flex}.nm-demo .pulse-item{display:inline-block}.nm-demo .form-card button:disabled,.nm-demo .early button:disabled{opacity:.55;cursor:not-allowed}.nm-demo svg{display:block}.nm-demo .ring .v{stroke:var(--gold)}
 
 .nm-demo .grade{border:0;padding:0;background:none;border-radius:0}.nm-demo .btn:hover{background:transparent}.nm-demo .btn.btn-gold:hover{background:var(--metal-btn)}.nm-demo .nav .links{flex-wrap:nowrap;white-space:nowrap}.nm-demo .wrap{max-width:1200px}.nm-demo .ring .v{stroke:var(--gold)}.nm-demo .grid{display:initial}.nm-demo .hero .lead{font:400 18px/1.65 var(--body);color:var(--muted)}@media(max-width:680px){.nm-demo .hero .lead{font-size:16px}}
-.nm-demo.nm-directory-chrome{display:contents}.nm-directory-chrome header{flex-shrink:0;position:sticky;top:0}.nm-directory-chrome .pulse{flex-shrink:0;min-height:0}
+.nm-demo.site-chrome{display:contents}
+.site-chrome .pulse,.site-chrome header,.site-chrome footer{flex-shrink:0}
+.site-chrome footer{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+.nm-demo main [id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 92px)}
 /* Shared heading typography: preserve sizes, weights, and brand/number styling. */
 :root{--font-heading:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
 body :is(h1,h2,h3,h4,h5,h6),

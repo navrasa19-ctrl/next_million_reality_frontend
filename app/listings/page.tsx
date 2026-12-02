@@ -311,7 +311,6 @@ function activePills(f: Filters, change: (patch: Partial<Filters>) => void) {
 /* ---------- Project cards and rows ---------- */
 
 const projectHref = (p: Project) => `/listings/${p.slug}`;
-const reportHref = (p: Project) => `/?project=${encodeURIComponent(p.name)}#request`;
 
 /** Decorative skyline, generated the same way on every render from a seed. */
 function skyline(seed: number) {
@@ -450,7 +449,7 @@ function ProjectCard({ project: p, rank, compared, onCompare }: ItemProps) {
         <Disclosure commercial={p.commercial} />
         <div className="acts2">
           <Link className="btn" href={projectHref(p)}>View project</Link>
-          <Link className="btn btn-gold" href={reportHref(p)}>Request report ↗</Link>
+          <Link className="btn btn-gold" href="/#request">Request report ↗</Link>
         </div>
       </div>
     </article>
@@ -485,7 +484,7 @@ function ProjectRow({ project: p, rank, compared, onCompare }: ItemProps) {
       </div>
       <div className="la">
         <CompareBox project={p} compared={compared} onCompare={onCompare} inline />
-        <Link className="btn btn-sm btn-gold" href={reportHref(p)}>Report ↗</Link>
+        <Link className="btn btn-sm btn-gold" href="/#request">Report ↗</Link>
       </div>
     </div>
   );
@@ -634,7 +633,7 @@ function CompareTable({ projects: list }: { projects: Project[] }) {
           p.commercial ? <span style={{ color: "var(--info)" }}>Yes, disclosed</span> : "None",
         )}
         {textRow("", (p) => (
-          <Link className="btn btn-sm btn-gold" href={reportHref(p)}>Request report ↗</Link>
+          <Link className="btn btn-sm btn-gold" href="/#request">Request report ↗</Link>
         ))}
       </tbody>
     </table>
@@ -671,44 +670,6 @@ function CompareTray({
   );
 }
 
-/* ---------- Developer notes ---------- */
-
-const SAMPLE_RESPONSE = `{ "slug": "aranya-heights",
-  "name": "Aranya Heights",
-  "developer": { "name": "Northstar Habitat", "slug": "northstar-habitat" },
-  "market": "dwarka-expressway", "sector": "Sector 106",
-  "status": "under_construction", "possession": "2028-12",
-  "configs": [2, 3], "budget": { "minCr": 1.25, "maxCr": 2.10 },
-  "pricePerSqft": 14500,
-  "score": 78, "grade": "B",
-  "layers": { "builder": 82, "price": 74, "rera": 88, "market": 76, "investment": 71, "digital": 79 },
-  "projection": { "lo": 4, "base": 7, "hi": 10, "modelVersion": "v1" },
-  "verification": { "status": "verified", "asOf": "2026-11-18" },
-  "disclosure": { "commercialRelationship": false } }`;
-
-function DeveloperNotes({ onClose }: { onClose: () => void }) {
-  return (
-    <Sheet eyebrow="For the development team" titleId="devTitle" className="panel narrow dev" onClose={onClose}>
-      <h2 id="devTitle">/listings backend notes</h2>
-      <h3>Endpoint <code>GET /api/listings</code></h3>
-      <ul>
-        <li>Query: <code>q</code>, <code>market[]</code>, <code>budget[]</code> (lt1, 1to2, 2to3, gt3 in ₹ Cr), <code>bhk[]</code>, <code>status[]</code>, <code>possBy</code>, <code>minScore</code>, <code>grade[]</code>, <code>verifiedOnly</code>, <code>sort</code>, <code>page</code>, <code>pageSize</code> (default 9).</li>
-        <li>Response includes <code>total</code> and facet counts per filter value, so the counts beside each micro-market stay correct.</li>
-        <li>Keep every filter in the page URL so a filtered view can be shared and indexed.</li>
-      </ul>
-      <pre>{SAMPLE_RESPONSE}</pre>
-      <h3>Rules</h3>
-      <ul>
-        <li>Rank is computed server-side from the published model. There is no manual rank field.</li>
-        <li>Commission terms live in a separate table. Scoring and ranking code never reads it; only the disclosure flag reaches this endpoint.</li>
-        <li>Only research-desk approved records are returned. Past the freshness window, <code>status</code> becomes <code>stale</code>.</li>
-        <li>Compare reuses the same objects; no extra endpoint is needed for up to three projects.</li>
-        <li>Card links go to <code>/listings/[slug]</code>. Request report pre-fills the project on the homepage report form.</li>
-      </ul>
-    </Sheet>
-  );
-}
-
 /* ---------- Page Main Component ---------- */
 
 function Listings({ initialMarket }: { initialMarket: string | null }) {
@@ -722,7 +683,7 @@ function Listings({ initialMarket }: { initialMarket: string | null }) {
   const [shown, setShown] = useState(PAGE_SIZE);
   const [compare, setCompare] = useState<string[]>([]);
   const [railOpen, setRailOpen] = useState(false);
-  const [sheet, setSheet] = useState<"compare" | "dev" | null>(null);
+  const [sheet, setSheet] = useState<"compare" | null>(null);
   const [toast, setToast] = useState("");
   const filterButton = useRef<HTMLButtonElement>(null);
 
@@ -948,14 +909,6 @@ function Listings({ initialMarket }: { initialMarket: string | null }) {
           </p>
         </Sheet>
       )}
-      {sheet === "dev" && <DeveloperNotes onClose={() => setSheet(null)} />}
-
-      <button className="dev-fab" type="button" onClick={() => setSheet("dev")}>
-        <svg viewBox="0 0 16 16">
-          <path d="M5 4 1 8l4 4M11 4l4 4-4 4" />
-        </svg>
-        Developer notes
-      </button>
       {toast && (
         <div className="toast" role="status">{toast}</div>
       )}

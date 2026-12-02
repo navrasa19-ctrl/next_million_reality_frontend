@@ -1,11 +1,12 @@
 'use client';
 
+import Link from 'next/link';
 import React, { useEffect } from 'react';
 import { useApp } from '@/lib/context/AppContext';
 import { PROJECTS } from '@/lib/data/projects';
 
 export const ProjectQuickViewModal: React.FC = () => {
-  const { quickViewProjectId, closeQuickView, openRequestModal } = useApp();
+  const { quickViewProjectId, closeQuickView } = useApp();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -123,18 +124,14 @@ export const ProjectQuickViewModal: React.FC = () => {
           </ul>
         </div>
 
-        <button
-          type="button"
+        <Link
+          href="/#request"
           className="btn gold"
-          data-request
           style={{ marginTop: '18px', width: '100%' }}
-          onClick={() => {
-            closeQuickView();
-            openRequestModal(project.name);
-          }}
+          onClick={closeQuickView}
         >
           Request a Builder Report Card ↗
-        </button>
+        </Link>
         <p className="notice">All details in this preview are fictional and are not verified project information.</p>
       </div>
     </div>

@@ -14,17 +14,17 @@ function ThemeButton(){const {theme,toggleTheme}=useApp();return <button classNa
 function AccountLink(){return <Link className="acct-btn" href="/account"><span className="av"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg></span><span className="lbl">Sign in</span></Link>}
 function PulseTrack(){const [items,setItems]=useState(MICRO_MARKETS.map(m=>({market:m.name,price:m.currentAvgPrice,change1y:m.priceChange1Y})));useEffect(()=>{let active=true;getPricingPulse().then(v=>{if(active&&v.length)setItems(v)}).catch(()=>{});return()=>{active=false}},[]);return <div className="pulse-track">{[...items,...items].map((p,i)=><span className="pulse-item" key={i}>{p.market}<b>{inr(p.price)}/sq ft</b><span className={p.change1y>=0?'up':'down'}>{p.change1y>=0?'▲':'▼'} {Math.abs(p.change1y)}%</span></span>)}</div>}
 
-export function DemoHeader({ home = false }: { home?: boolean }) {
+export function DemoHeader() {
   const links = [
-    { label: 'Intelligence', href: home ? '#score' : '/#score' },
-    { label: 'Markets', href: home ? '#markets' : '/markets' },
-    { label: 'Listings', href: home ? '#listings' : '/listings' },
-    { label: 'Tools', href: home ? '#tools' : '/#tools' },
-    { label: 'Why us', href: home ? '#why' : '/#why' },
-    { label: 'Magazine', href: home ? '#magazine' : '/#magazine' },
-    { label: 'Contact', href: home ? '#request' : '/#request' },
+    { label: 'Intelligence', href: '/#score' },
+    { label: 'Markets', href: '/#markets' },
+    { label: 'Listings', href: '/#listings' },
+    { label: 'Tools', href: '/#tools' },
+    { label: 'Why us', href: '/#why' },
+    { label: 'Magazine', href: '/#magazine' },
+    { label: 'Contact', href: '/#request' },
   ];
-  const report = home ? '#request' : '/#request';
+  const report = '/#request';
   return (
     <HomeNavigationProvider>
       <div className="pulse" aria-label="Pricing Pulse">

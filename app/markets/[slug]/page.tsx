@@ -227,7 +227,7 @@ export default async function MarketDetailPage({ params }: MarketPageProps) {
                   <ExternalLink className="w-3 h-3" />
                 </Link>
 
-                <MarketDetailClient projectName={project.name} />
+                <MarketDetailClient />
               </div>
             </div>
           ))}

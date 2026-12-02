@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import React, { useState } from 'react';
 import { useApp } from '@/lib/context/AppContext';
 import { PROJECTS } from '@/lib/data/projects';
@@ -12,8 +13,7 @@ export const ProjectComparator: React.FC = () => {
   const { 
     comparedProjectIds, 
     toggleCompareProject, 
-    removeComparedProject, 
-    openRequestModal 
+    removeComparedProject
   } = useApp();
 
   const [copied, setCopied] = useState(false);
@@ -348,13 +348,13 @@ export const ProjectComparator: React.FC = () => {
                 </td>
                 {selectedProjects.map((p) => (
                   <td key={p.id} className="p-4 border-l border-[var(--line)]">
-                    <button
-                      onClick={() => openRequestModal(p.name)}
+                    <Link
+                      href="/#request"
                       className="gold-btn w-full py-2.5 px-3 rounded text-xs font-semibold flex items-center justify-center gap-1.5"
                     >
                       <span>Request Report</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
+                    </Link>
                   </td>
                 ))}
               </tr>

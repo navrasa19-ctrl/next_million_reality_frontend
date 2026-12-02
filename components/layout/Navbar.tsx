@@ -15,7 +15,7 @@ import {
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
-  const { theme, toggleTheme, openRequestModal } = useApp();
+  const { theme, toggleTheme } = useApp();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -98,13 +98,13 @@ export const Navbar: React.FC = () => {
           </button>
 
           {/* Primary CTA with original text */}
-          <button
-            onClick={() => openRequestModal()}
+          <Link
+            href="/#request"
             className="nav-cta-btn"
           >
             <span>Get free report</span>
             <span aria-hidden="true">Γåù</span>
-          </button>
+          </Link>
 
           {/* Mobile Menu Button - STRICTLY phone/mobile only */}
           <button

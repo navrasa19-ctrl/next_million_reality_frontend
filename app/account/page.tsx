@@ -17,12 +17,11 @@ import { apiFetch } from '@/lib/api/client';
 import { Captcha } from '@/components/common/Captcha';
 
 export default function UserAccountDashboardPage() {
-  const { 
-    user, 
-    setUser, 
-    openRequestModal, 
-    comparedProjectIds, 
-    removeComparedProject 
+  const {
+    user,
+    setUser,
+    comparedProjectIds,
+    removeComparedProject
   } = useApp();
 
   const [activeTab, setActiveTab] = useState<'reports' | 'comparisons' | 'preferences'>('reports');
@@ -101,13 +100,13 @@ export default function UserAccountDashboardPage() {
 
         {user ? (
           <div className="flex items-center gap-3">
-            <button
-              onClick={() => openRequestModal()}
+            <Link
+              href="/#request"
               className="gold-btn px-4 py-2 rounded text-xs font-semibold flex items-center gap-1.5"
             >
               <span>+ New Report Request</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
+            </Link>
             <button
               onClick={handleSignOut}
               className="px-3 py-2 rounded border border-[var(--line)] bg-[var(--soft)] text-xs text-[var(--muted)] hover:text-[var(--ink)]"

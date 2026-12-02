@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { Suspense } from 'react';
+import Loading from '@/app/loading';
 import { notFound } from 'next/navigation';
 import { BUILDERS } from '@/lib/data/builders';
 import { PROJECTS } from '@/lib/data/projects';
@@ -23,7 +24,15 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function BuilderDetailPage({ params }: BuilderPageProps) {
+export default function BuilderDetailPage({ params }: BuilderPageProps) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <BuilderDetail params={params} />
+    </Suspense>
+  );
+}
+
+async function BuilderDetail({ params }: BuilderPageProps) {
   const { slug } = await params;
   const builder = BUILDERS.find((b) => b.slug === slug);
 
