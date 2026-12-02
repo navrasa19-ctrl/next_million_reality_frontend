@@ -10,7 +10,7 @@ export default function HomePage(){return <div className="nm-demo">
   <div className="wrap hero-in">
     <div>
       <div className="eyebrow">Independent real estate intelligence · Gurgaon</div>
-      <h1>Know before<br/>you <em className="metal">buy.</em></h1>
+      <h1>Know <br className="hero-desktop-break"/>before<br/>you <em className="metal">buy.</em></h1>
       <p className="lead">Every project and every developer is checked on six layers before we share a word. Builder track record, RERA filings, fair price and realistic returns, written for the buyer and never for the seller.</p>
       <div className="cta-row">
         <a className="btn btn-gold" href="/#request">Get your free Report Lite <span className="arr">↗</span></a>

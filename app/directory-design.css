@@ -1,5 +1,4 @@
 /* Original NextMillion directory design tokens; limited to index pages. */
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500;1,6..96,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 .nm-listings, .nm-markets{
   --bg:#080705;--surface:#100d08;--raise:#17120b;
   --line:rgba(224,178,90,.17);--line-strong:rgba(224,178,90,.38);
@@ -13,7 +12,6 @@
   --tower:#e0b25a;--win:#fbe7a6;
   --shadow:0 40px 80px -30px #000;
   --logo-filter:none;
-  --display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;
   --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
   --gut-l:max(20px,env(safe-area-inset-left,0px));
@@ -41,7 +39,7 @@
 
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
-h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
 p{margin:0}
 .wrap{width:100%;max-width:1320px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
 .metal{background:var(--metal-text);-webkit-background-clip:text;background-clip:text;color:transparent}

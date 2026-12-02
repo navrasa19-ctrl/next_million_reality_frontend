@@ -68,7 +68,7 @@ export default function MagazinePage() {
                   <div className="issuenum" style={numStyle}>
                     0{idx + 1}
                   </div>
-                  <h3 style={{ margin: 0, font: '600 24px Fraunces, serif', color: titleColor }}>
+                  <h3 style={{ margin: 0, fontSize: 24, color: titleColor }}>
                     {issue.title}
                   </h3>
                   <div style={{ fontSize: 12, opacity: 0.8, marginTop: 4, fontStyle: 'italic', color: titleColor }}>
@@ -113,7 +113,7 @@ export default function MagazinePage() {
           <div className="split" style={{ alignItems: 'center' }}>
             <div>
               <div className="eyebrow">Quarterly Dispatch</div>
-              <h2 style={{ font: '600 28px Fraunces, serif', color: 'var(--ink)', margin: '6px 0 10px' }}>
+              <h2 style={{ fontSize: 28, color: 'var(--ink)', margin: '6px 0 10px' }}>
                 Receive unvarnished investigative dispatches.
               </h2>
               <p style={{ color: 'var(--muted)', fontSize: 13, lineHeight: 1.6, margin: 0 }}>

@@ -45,7 +45,7 @@ export default async function MagazineIssuePage({ params }: MagazinePageProps) {
             </span>
           </div>
 
-          <h1 style={{ font: '600 36px/1.2 Fraunces, serif', color: 'var(--ink)', margin: '8px 0 12px' }}>
+          <h1 style={{ fontSize: 36, lineHeight: 1.2, color: 'var(--ink)', margin: '8px 0 12px' }}>
             {sampleArticle.title}
           </h1>
 
@@ -67,7 +67,7 @@ export default async function MagazineIssuePage({ params }: MagazinePageProps) {
           {sampleArticle.sections.map((sec, idx) => (
             <div key={idx} style={{ background: 'var(--card)', border: '1px solid var(--line)', padding: 28, borderRadius: 3 }}>
               {sec.heading && (
-                <h2 style={{ font: '600 22px Fraunces, serif', color: 'var(--gold)', margin: '0 0 14px' }}>
+                <h2 style={{ fontSize: 22, color: 'var(--gold)', margin: '0 0 14px' }}>
                   {sec.heading}
                 </h2>
               )}
@@ -83,7 +83,7 @@ export default async function MagazineIssuePage({ params }: MagazinePageProps) {
         {/* Full Issue TOC Box */}
         <div style={{ marginTop: 40, background: 'var(--soft)', border: '1px solid var(--line)', padding: 28, borderRadius: 3 }}>
           <div className="eyebrow" style={{ marginBottom: 6 }}>Full Issue Table of Contents</div>
-          <h3 style={{ font: '600 20px Fraunces, serif', color: 'var(--ink)', marginBottom: 16 }}>
+          <h3 style={{ fontSize: 20, color: 'var(--ink)', marginBottom: 16 }}>
             {issue.title} — {issue.issueNumber}
           </h3>
           <ul style={{ margin: 0, paddingLeft: 20, color: 'var(--muted)', fontSize: 13, lineHeight: 1.8 }}>

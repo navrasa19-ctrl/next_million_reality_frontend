@@ -68,7 +68,7 @@ section{padding-block:72px;border-bottom:1px solid var(--line)}
 .pacts{display:flex;flex-wrap:wrap;gap:10px}
 .pgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
 .panel-c{background:var(--raise);border:1px solid var(--line);border-radius:22px;padding:24px;min-width:0}
-.panel-c h3{font:600 15px var(--body);display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:16px}
+.panel-c h3{font-size:15px;line-height:normal;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:16px}
 .panel-c h3 small{font:11px var(--mono);color:var(--dim);font-weight:400}
 .span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}
 .chart{display:block;width:100%;height:auto;overflow:visible}
@@ -154,7 +154,7 @@ table.mt{width:100%;min-width:880px;border-collapse:collapse}
 .steps div{padding:22px;display:grid;gap:8px}
 .steps div+div{border-left:1px solid var(--line)}
 .steps b{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;font:500 12px var(--mono);color:var(--gold-hi)}
-.steps h3{font:600 16px var(--body)}
+.steps h3{font-size:16px;line-height:normal}
 .steps p{font-size:14px;color:var(--muted)}
 .disclaimer{margin-top:24px;font-size:12px;color:var(--dim);max-width:70em}
 

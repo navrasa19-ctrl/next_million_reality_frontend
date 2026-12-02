@@ -192,7 +192,7 @@ export default function ToolsHubPage() {
           <div className="sectionhead" style={{ marginBottom: 20 }}>
             <div>
               <div className="eyebrow">Forensic Cost Audit</div>
-              <h2 style={{ font: '600 24px Fraunces, serif', color: 'var(--ink)' }}>
+              <h2 style={{ fontSize: 24, color: 'var(--ink)' }}>
                 Carpet Area Loading &amp; True Cost Auditor
               </h2>
             </div>
@@ -231,7 +231,7 @@ export default function ToolsHubPage() {
               <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.12em', color: 'var(--muted)', marginBottom: 6 }}>
                 Audited Loading Factor
               </div>
-              <div style={{ font: '700 36px Fraunces, serif', color: loadingFactor > 35 ? '#f87171' : 'var(--gold)', marginBottom: 8 }}>
+              <div style={{ font: '500 36px var(--display)', color: loadingFactor > 35 ? '#f87171' : 'var(--gold)', marginBottom: 8 }}>
                 {loadingFactor}%
               </div>
               <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 16 }}>
@@ -244,7 +244,7 @@ export default function ToolsHubPage() {
                 <span style={{ fontSize: 11, color: 'var(--muted)', display: 'block', marginBottom: 4 }}>
                   True Rate on Net Usable Carpet Area
                 </span>
-                <strong style={{ fontSize: 20, color: 'var(--bright)', fontFamily: 'Fraunces, serif' }}>
+                <strong style={{ fontSize: 20, color: 'var(--bright)', fontFamily: 'var(--display)', fontWeight: 500 }}>
                   {formatCurrency(trueCarpetRate)} / carpet sq.ft
                 </strong>
                 <span style={{ display: 'block', fontSize: 11, color: 'var(--muted)', marginTop: 4 }}>

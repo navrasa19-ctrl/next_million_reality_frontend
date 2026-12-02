@@ -29,9 +29,9 @@
 /* Filters */
 .rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 86px);max-height:calc(100vh - 106px);overflow-y:auto;padding-right:6px;scrollbar-width:thin}
 .rail-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.rail-head h2{font:600 15px var(--body)}
+.rail-head h2{font-size:15px;line-height:normal}
 .fgroup{border-top:1px solid var(--line);padding:18px 0}
-.fgroup h3{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.fgroup h3{font-size:11px;line-height:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
 .search{position:relative}
 .search svg{position:absolute;left:14px;top:50%;width:16px;height:16px;transform:translateY(-50%);stroke:var(--dim);fill:none;stroke-width:1.6}
 .search input{width:100%;background:var(--raise);border:1px solid var(--line);border-radius:999px;padding:12px 14px 12px 40px;font-size:14px}
@@ -148,7 +148,6 @@ select{width:100%;background:var(--raise);border:1px solid var(--line);border-ra
 .panel.narrow{width:min(560px,100%)}
 
 .panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
-.panel h2{font-size:38px;letter-spacing:-.02em}
 .cmp-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:18px;margin-top:22px}
 .cmp{width:100%;min-width:640px;border-collapse:collapse}
 .cmp th,.cmp td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px}
@@ -194,7 +193,6 @@ select{width:100%;background:var(--raise);border:1px solid var(--line);border-ra
   .tray{flex-wrap:wrap;padding:12px}
   .tray .lbl{width:100%}
 
-  .panel h2{font-size:30px}
 }
 @media (prefers-reduced-motion:reduce){
   

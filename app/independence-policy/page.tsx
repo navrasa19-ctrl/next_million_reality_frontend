@@ -21,7 +21,7 @@ export default function IndependencePolicyPage() {
         <div className="split" style={{ marginBottom: 48 }}>
           <div>
             <div className="eyebrow">Our covenant with buyers</div>
-            <h1 style={{ font: '600 44px/1.1 Fraunces, serif', color: 'var(--ink)', margin: '10px 0 16px' }}>
+            <h1 style={{ fontSize: 44, lineHeight: 1.1, color: 'var(--ink)', margin: '10px 0 16px' }}>
               Independent by design.<br />Accountable by law.
             </h1>
             <p style={{ color: 'var(--muted)', margin: '16px 0 24px', fontSize: 14, lineHeight: 1.7 }}>
@@ -88,7 +88,7 @@ export default function IndependencePolicyPage() {
           <div className="sectionhead">
             <div>
               <div className="eyebrow">Institutional Pillars</div>
-              <h2 style={{ font: '600 28px Fraunces, serif', color: 'var(--ink)' }}>
+              <h2 style={{ fontSize: 28, color: 'var(--ink)' }}>
                 The Four Pillars of Analytical Autonomy
               </h2>
             </div>
@@ -100,7 +100,7 @@ export default function IndependencePolicyPage() {
               <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.12em', color: 'var(--gold)', fontWeight: 700, marginBottom: 8 }}>
                 Pillar 01
               </div>
-              <h3 style={{ font: '600 18px Fraunces, serif', color: 'var(--ink)', margin: '0 0 10px' }}>
+              <h3 style={{ fontSize: 18, color: 'var(--ink)', margin: '0 0 10px' }}>
                 Zero Transaction Fees
               </h3>
               <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>
@@ -112,7 +112,7 @@ export default function IndependencePolicyPage() {
               <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.12em', color: 'var(--gold)', fontWeight: 700, marginBottom: 8 }}>
                 Pillar 02
               </div>
-              <h3 style={{ font: '600 18px Fraunces, serif', color: 'var(--ink)', margin: '0 0 10px' }}>
+              <h3 style={{ fontSize: 18, color: 'var(--ink)', margin: '0 0 10px' }}>
                 No Paid Listings or Sponsored Badges
               </h3>
               <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>
@@ -124,7 +124,7 @@ export default function IndependencePolicyPage() {
               <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.12em', color: 'var(--gold)', fontWeight: 700, marginBottom: 8 }}>
                 Pillar 03
               </div>
-              <h3 style={{ font: '600 18px Fraunces, serif', color: 'var(--ink)', margin: '0 0 10px' }}>
+              <h3 style={{ fontSize: 18, color: 'var(--ink)', margin: '0 0 10px' }}>
                 The Advisory Firewall
               </h3>
               <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>
@@ -136,7 +136,7 @@ export default function IndependencePolicyPage() {
               <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.12em', color: 'var(--gold)', fontWeight: 700, marginBottom: 8 }}>
                 Pillar 04
               </div>
-              <h3 style={{ font: '600 18px Fraunces, serif', color: 'var(--ink)', margin: '0 0 10px' }}>
+              <h3 style={{ fontSize: 18, color: 'var(--ink)', margin: '0 0 10px' }}>
                 Explicit Scenario Declares
               </h3>
               <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6, margin: 0 }}>
@@ -151,7 +151,7 @@ export default function IndependencePolicyPage() {
           <div className="split" style={{ alignItems: 'center' }}>
             <div>
               <div className="eyebrow">Builder Redressal</div>
-              <h2 style={{ font: '600 26px Fraunces, serif', color: 'var(--ink)', margin: '6px 0 12px' }}>
+              <h2 style={{ fontSize: 26, color: 'var(--ink)', margin: '6px 0 12px' }}>
                 The Right of Reply &amp; Correction Protocol
               </h2>
               <p style={{ color: 'var(--muted)', fontSize: 13, lineHeight: 1.6, margin: 0 }}>
