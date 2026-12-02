@@ -17,8 +17,8 @@ function PulseTrack(){const [items,setItems]=useState(MICRO_MARKETS.map(m=>({mar
 export function DemoHeader() {
   const links = [
     { label: 'Intelligence', href: '/#score' },
-    { label: 'Markets', href: '/#markets' },
-    { label: 'Listings', href: '/#listings' },
+    { label: 'Markets', href: '/markets' },
+    { label: 'Listings', href: '/listings' },
     { label: 'Tools', href: '/#tools' },
     { label: 'Why us', href: '/#why' },
     { label: 'Magazine', href: '/#magazine' },
