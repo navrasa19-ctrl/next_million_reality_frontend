@@ -19,6 +19,7 @@ export function DemoHeader() {
     { label: 'Intelligence', href: '/#score' },
     { label: 'Markets', href: '/markets' },
     { label: 'Listings', href: '/listings' },
+    { label: 'Developers', href: '/developers' },
     { label: 'Tools', href: '/#tools' },
     { label: 'Why us', href: '/#why' },
     { label: 'Magazine', href: '/#magazine' },

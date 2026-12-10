@@ -2,6 +2,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ReportLayers, ScoreExplorer, MarketCards, ListingCards, Calculator, MagazineForm, ReportForm, Skyline } from '@/components/home/DemoWidgets';
+import { HeroSearch } from '@/components/home/HeroSearch';
 
 export default function HomePage(){return <div className="nm-demo">
 <main id="top">
@@ -12,6 +13,7 @@ export default function HomePage(){return <div className="nm-demo">
       <div className="eyebrow">Independent real estate intelligence · Gurgaon</div>
       <h1>Know <br className="hero-desktop-break"/>before<br/>you <em className="metal">buy.</em></h1>
       <p className="lead">Every project and every developer is checked on six layers before we share a word. Builder track record, RERA filings, fair price and realistic returns, written for the buyer and never for the seller.</p>
+      <HeroSearch />
       <div className="cta-row">
         <a className="btn btn-gold" href="/#request">Get your free Report Lite <span className="arr">↗</span></a>
         <a className="btn" href="#score">How we score projects</a>
