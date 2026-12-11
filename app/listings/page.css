@@ -64,7 +64,7 @@
 .listings-page .rr{font:12px/1.5 var(--mono);color:var(--muted)}
 .listings-page .rr a{color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
 .listings-page .rr .ok{color:var(--good)}.listings-page .rr .soon{color:var(--warn)}
-.listings-page .rs .unrated{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border:1px dashed var(--line-strong);padding:6px 9px;border-radius:999px;white-space:nowrap}
+.listings-page .rs .unrated{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:0;white-space:nowrap}
 .listings-page .rs .score{font:500 26px/1 var(--display)}
 .listings-page .rs .score small{font:11px var(--mono);color:var(--dim)}
 .listings-page .gb{font:500 11px var(--mono);padding:5px 9px;border-radius:999px;border:1px solid;margin-left:6px}
@@ -80,6 +80,8 @@
 .listings-page .btn:hover{border-color:var(--gold);transform:translateY(-1px)}
 .listings-page .btn-gold{background:var(--metal-btn);color:#1b1204;border-color:transparent;box-shadow:0 10px 30px -12px var(--glow)}
 .listings-page .btn-sm{padding:8px 13px;font-size:13px}
+.listings-page .act .btn{border:0;padding:4px 0;background:transparent}
+.listings-page .act .btn:hover{color:var(--gold)}
 
 .listings-page .notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .listings-page .note-box{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--raise)}
@@ -102,7 +104,12 @@
 }
 @media (max-width:640px){
   .listings-page .toolbar{position:static}
-  .listings-page .row .act .btn{padding:8px 11px}
+  .listings-page .tb{grid-template-columns:minmax(0,1fr)}
+  .listings-page .types .count{width:100%;margin-left:0;margin-top:4px}
+  .listings-page .row{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px}
+  .listings-page .row .loc,.listings-page .row .ty,.listings-page .row .rr,.listings-page .row .rs,.listings-page .row .act{grid-column:1;grid-row:auto;justify-self:start;align-self:start}
+  .listings-page .row .act .btn{padding:8px 14px}
+  .listings-page .facts{gap:20px 28px}
   .listings-page section{padding-block:60px}
   .listings-page .page-hero{padding-block:52px 40px}
   .listings-page .lead{font-size:16px}

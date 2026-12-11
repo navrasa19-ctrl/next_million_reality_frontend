@@ -89,7 +89,7 @@ export default function HomePage(){return <div className="nm-demo">
       <div><h3>Every corridor, in depth</h3><p>Sector-level pages with price history, supply, infrastructure timelines and the projects we track in each market.</p></div>
       <Link className="btn btn-gold" href="/markets">Explore all markets <span className="arr">↗</span></Link>
     </div>
-    <p className="demo">Sample figures for design review. Replace with research-desk verified data before launch.</p>
+    <p className="demo">Sample Data</p>
   </div>
 </section>
 
