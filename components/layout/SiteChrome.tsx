@@ -18,8 +18,8 @@ export function SiteFooter() {
           <div className="foot">
             <div>
               <Image className="logo-img" src="/images/nextmillion-logo-transparent.png" alt="NextMillion Realty" width={220} height={167} />
-              <p style={{ font: 'italic 18px var(--display)', color: 'var(--muted)', marginTop: 14 }}>We look beyond the sales pitch.</p>
-              <p className="demo">Gurgaon, Haryana, India</p>
+              <p style={{ font: 'italic 18px var(--display)', color: 'var(--muted)', marginTop: 14, maxWidth: 220, textAlign: 'center' }}>Know Before You Buy</p>
+              <p className="demo" style={{ maxWidth: 220, textAlign: 'center' }}>Gurgaon, Haryana, India</p>
             </div>
             <div>
               <h4>Explore</h4>
