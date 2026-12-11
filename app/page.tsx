@@ -69,7 +69,6 @@ export default function HomePage(){return <div className="nm-demo">
       <p>A score out of 100, built from weighted evidence. The same inputs always give the same score, and no payment can move it. Tap a layer to see what we check.</p>
     </div>
     <ScoreExplorer />
-<p className="note">Weightings shown are provisional until the methodology is finalised and published.</p>
   </div>
 </section>
 
@@ -104,7 +103,7 @@ export default function HomePage(){return <div className="nm-demo">
       <div><h3>See every project we monitor</h3><p>Filter by budget, BHK, possession date, micro-market and grade. Open any project for its full evidence trail.</p></div>
       <Link className="btn btn-gold" href="/listings">Explore all listings <span className="arr">↗</span></Link>
     </div>
-    <p className="demo">Project and builder names are fictional sample data for design review.</p>
+    <p className="demo">Project and builder names are fictional sample data.</p>
   </div>
 </section>
 

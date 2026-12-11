@@ -25,6 +25,7 @@ export function SiteFooter() {
               <h4>Explore</h4>
               <Link href="/listings">Listings</Link>
               <Link href="/markets">Markets</Link>
+              <Link href="/developers">Builders</Link>
               <Link href="/#score">NextMillion Score</Link>
               <Link href="/#tools">Tools</Link>
             </div>
@@ -36,14 +37,19 @@ export function SiteFooter() {
             </div>
             <div>
               <h4>Trust</h4>
-              <Link href="/independence-policy">Independence policy</Link>
-              <Link href="/#score">Methodology</Link>
-              <Link href="/developers">Corrections and right of reply</Link>
+              <span style={{ display: 'block', color: 'var(--muted)', padding: '5px 0', fontSize: 14 }}>Independence policy</span>
+              <span style={{ display: 'block', color: 'var(--muted)', padding: '5px 0', fontSize: 14 }}>Methodology</span>
+              <span style={{ display: 'block', color: 'var(--muted)', padding: '5px 0', fontSize: 14 }}>Corrections and right of reply</span>
+              <span style={{ display: 'block', color: 'var(--muted)', padding: '5px 0', fontSize: 14 }}>Privacy policy</span>
+              <span style={{ display: 'block', color: 'var(--muted)', padding: '5px 0', fontSize: 14 }}>Your privacy choices</span>
+              <span style={{ display: 'block', color: 'var(--muted)', padding: '5px 0', fontSize: 14 }}>Terms of use</span>
+              <span style={{ display: 'block', color: 'var(--muted)', padding: '5px 0', fontSize: 14 }}>Refunds and cancellations</span>
+              <span style={{ display: 'block', color: 'var(--muted)', padding: '5px 0', fontSize: 14 }}>Grievance redressal</span>
               <Link href="/#request">Contact</Link>
             </div>
           </div>
           <div className="legal">
-            <p>All appreciation figures are projections based on stated assumptions. They are estimates, not guarantees, and not investment advice. Verify every detail independently before investing.</p>
+            <p>Project and registration details come from the public HRERA Gurugram registers as read on 9 Dec 2026 and may have changed since; check the HRERA website before you book. All appreciation figures are projections based on stated assumptions. They are estimates, not guarantees, and not investment advice. Verify every detail independently before investing.</p>
             <span>© 2026 NextMillion Realty</span>
           </div>
         </div>
